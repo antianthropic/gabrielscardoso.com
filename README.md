@@ -101,7 +101,7 @@ A few conventions worth knowing:
 - **Skills are tiers, not categories.** Each file in `skills/` is one tier (primary expertise, production experience, currently exploring) with an `order` and plain-text `items`. Keep the primary tier short.
 - **Projects are case studies.** `summary`, `role` and `stack` feed the cards; the Markdown body is the case study, and each `##` heading becomes a table-of-contents entry. `featured: true` plus `order` puts a project under "Selected work" — keep it to about five.
 - **Posts have a `category`** (`engineering`, `architecture`, `blockchain`, `essays`, `notes`) that drives the filter and the related posts. Reading time is computed from the body.
-- **Optional sections hide themselves.** The lab link appears once `lab/` has an entry; `/now` and `/uses` appear once their `index.md` exists. Page files are always discovered by the sitemap, so remove a section's paths from `sitemap.exclude` in `nuxt.config.ts` when you publish it.
+- **Optional sections hide themselves.** The lab link appears once `lab/` has an entry; `/now` and `/uses` appear once their `index.md` exists. Page files are always discovered by the sitemap, though, so a fork that leaves a section empty should list its paths under `sitemap.exclude` in `nuxt.config.ts` (e.g. `['/now', '/pt/now']`) to keep a 404 out of the sitemap.
 
 Each entry should exist under both `content/en/` and `content/pt/` using the **same filename**; when a Portuguese file is missing, the English one is served as a fallback. For page collections the filename becomes the URL, so `content/en/blog/hello.md` is served at `/blog/hello`.
 

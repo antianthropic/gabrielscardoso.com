@@ -146,7 +146,7 @@ test('home leads with the statement, selected work and writing', async ({ page, 
   await expect(page.getByRole('heading', { name: 'Notes from the chaos.' })).toBeVisible()
 })
 
-test('primary navigation exposes the main sections and hides empty ones', async ({
+test('primary navigation exposes the main sections and keeps the current one marked', async ({
   page,
   goto,
 }) => {
@@ -162,8 +162,40 @@ test('primary navigation exposes the main sections and hides empty ones', async 
     'aria-current',
     'page',
   )
-  // The lab has no entries yet, so it stays out of the navigation.
-  await expect(nav.getByRole('link', { name: 'Lab', exact: true })).toHaveCount(0)
+})
+
+/**
+ * The lab, `/now` and `/uses` are linked only once they have content. The expectation is read from
+ * what the server actually serves, so publishing (or emptying) a section never breaks the test.
+ */
+test('navigation links optional sections only when they have content', async ({
+  page,
+  goto,
+  request,
+}) => {
+  const labIndex = await (await request.get('/lab')).text()
+  const labHasEntries = /href="\/lab\/[^"]+"/.test(labIndex)
+  const nowExists = (await request.get('/now')).ok()
+  const usesExists = (await request.get('/uses')).ok()
+
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await goto('/', { waitUntil: 'hydration' })
+
+  const nav = page.getByRole('navigation', { name: 'Primary navigation' })
+  const footer = page.locator('footer')
+
+  await expect(nav.getByRole('link', { name: 'Lab', exact: true })).toHaveCount(
+    labHasEntries ? 1 : 0,
+  )
+  await expect(footer.getByRole('link', { name: 'Lab', exact: true })).toHaveCount(
+    labHasEntries ? 1 : 0,
+  )
+  await expect(footer.getByRole('link', { name: 'Now', exact: true })).toHaveCount(
+    nowExists ? 1 : 0,
+  )
+  await expect(footer.getByRole('link', { name: 'Uses', exact: true })).toHaveCount(
+    usesExists ? 1 : 0,
+  )
 })
 
 test('writing can be filtered by category through the query string', async ({ page, goto }) => {

@@ -100,13 +100,6 @@ export default defineNuxtConfig({
     disallow: ['/_studio', '/api'],
   },
 
-  sitemap: {
-    // Sections that only exist once they have content: `/now` and `/uses` 404 until their
-    // `index.md` is written, and the lab index is empty until its first entry. Page files are
-    // discovered regardless, so delete a section's paths here once it is published.
-    exclude: ['/now', '/pt/now', '/uses', '/pt/uses', '/lab', '/pt/lab'],
-  },
-
   schemaOrg: {
     identity: {
       type: 'Person',
