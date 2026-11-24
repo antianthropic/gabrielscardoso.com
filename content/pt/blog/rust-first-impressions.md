@@ -5,10 +5,7 @@ description: Ou "como uma linguagem conseguiu me fazer admirar um compilador enq
 
 date: '2026-11-12'
 
-tags:
-  - rust
-  - cargo
-  - programming
+category: engineering
 
 translated: true
 ---

@@ -52,11 +52,31 @@ export const siteConfig = {
   name: 'Gabriel Santos Cardoso',
   /** Compact name for the header brand. */
   shortName: 'Gabriel S. Cardoso',
-  /** Highlighted in the hero headline. */
+  /** Informal first name. */
   nickname: 'Gabe',
+  /** The eyebrow above the hero statement. A name, so it is never translated. */
+  tagline: '21st Century Schizoid Dev',
+  /** Closes the footer. Latin, so it is never translated. */
+  motto: 'Ex Labore, Libertas.',
   /** i18n key for the job title shown in the footer. */
   roleKey: 'site.role',
-  description: 'The Gabriel Santos Cardoso personal web portfolio.',
+  /** Job title for structured data (schema.org `Person.jobTitle`). */
+  jobTitle: 'Software Engineer',
+  /** Fields of expertise for structured data (schema.org `Person.knowsAbout`). */
+  knowsAbout: [
+    'Backend engineering',
+    'Distributed systems',
+    'Blockchain infrastructure',
+    'Smart contracts',
+    'Software architecture',
+    'Go',
+    'Solidity',
+    'Ethereum',
+    'Hyperledger Fabric',
+    'PostgreSQL',
+  ],
+  description:
+    'Gabriel Santos Cardoso — software engineer specialising in backend systems, blockchain infrastructure and software architecture.',
   /** Overridable at deploy time with `NUXT_PUBLIC_SITE_URL`. Must match the production domain (Vercel serves `www`, the apex 308-redirects to it). */
   url: 'https://www.gabrielscardoso.com',
 

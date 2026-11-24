@@ -5,48 +5,105 @@
   "nav": {
     "home": "Home",
     "about": "About",
-    "projects": "Projects",
-    "blog": "Blog",
+    "work": "Work",
+    "writing": "Writing",
+    "lab": "Lab",
+    "resume": "Résumé",
+    "now": "Now",
+    "uses": "Uses",
     "contact": "Contact",
-    "documents": "Documents",
+    "rss": "RSS",
     "coverLetter": "Cover letter",
     "cv": "Curriculum vitae",
-    "github": "GitHub repository",
-    "menu": "Navigation menu"
+    "menu": "Navigation menu",
+    "primary": "Primary navigation"
   },
   "home": {
-    "greeting": "Hello",
-    "iam": "I'm",
-    "role": "Software Engineer.",
-    "locationPrefix": "Currently (trying to) surviving in",
-    "cta": "Let's get in touch!",
-    "skillsTitle": "Skills & Interests",
-    "featuredProjects": "Featured Projects",
-    "viewAllProjects": "View all projects",
-    "lastPublications": "Last publications",
-    "viewAllPosts": "View all posts"
+    "basedIn": "Based in {location} · Working globally",
+    "exploreWork": "Explore my work",
+    "resume": "Résumé",
+    "cta": "Get in touch",
+    "stats": {
+      "label": "At a glance",
+      "years": "Years of experience",
+      "projects": "Projects",
+      "countries": "Countries worked with"
+    },
+    "expertise": {
+      "label": "Expertise",
+      "title": "What I build."
+    },
+    "selectedWork": {
+      "label": "Selected work",
+      "title": "Engineering in practice.",
+      "viewAll": "All work"
+    },
+    "writing": {
+      "label": "Writing",
+      "title": "Notes from the chaos.",
+      "viewAll": "All writing"
+    }
   },
   "about": {
     "title": "About",
     "biography": "Biography",
-    "experience": "Experience",
+    "principles": "How I work",
+    "expertise": "Expertise",
+    "experience": "Trajectory",
     "education": "Education",
     "volunteering": "Volunteering",
-    "present": "Present"
+    "present": "Present",
+    "details": "Details",
+    "resumeCta": "Read the full résumé",
+    "downloadPdf": "Download PDF"
   },
   "projects": {
-    "title": "Projects",
-    "subtitle": "A selection of work I've built and contributed to.",
-    "total": "Total projects",
-    "active": "Active projects",
+    "title": "Work",
+    "subtitle": "Selected case studies, followed by the full archive of what I have built and contributed to.",
+    "selected": "Selected work",
+    "archive": "Archive",
+    "active": "Active",
+    "role": "Role",
+    "period": "Period",
+    "stack": "Stack",
     "viewProject": "View project",
-    "readMore": "Read more"
+    "back": "All work"
   },
   "blog": {
-    "title": "Blog",
+    "title": "Writing",
     "subtitle": "Reflections on software, technology, life, humanity, and other things.",
-    "readMore": "Read article",
-    "backToBlog": "Back to blog"
+    "backToBlog": "All writing",
+    "all": "All",
+    "filter": "Filter by category",
+    "minRead": "{minutes} min read",
+    "related": "More writing",
+    "subscribe": "Subscribe via {rss} or {atom}.",
+    "empty": "Nothing in this section yet.",
+    "categories": {
+      "engineering": "Engineering",
+      "architecture": "Architecture",
+      "blockchain": "Blockchain",
+      "essays": "Essays",
+      "notes": "Notes"
+    }
+  },
+  "lab": {
+    "title": "Lab",
+    "subtitle": "Experiments, prototypes and unfinished ideas.",
+    "empty": "The first experiments are still on the bench. Check back soon — or read the writing in the meantime.",
+    "repository": "Source",
+    "back": "All experiments",
+    "status": {
+      "exploring": "Exploring",
+      "prototype": "Prototype",
+      "shelved": "Shelved"
+    }
+  },
+  "note": {
+    "updated": "Updated {date}"
+  },
+  "content": {
+    "toc": "On this page"
   },
   "contact": {
     "title": "Contact",
@@ -101,8 +158,12 @@
     "sendError": "MetaMask could not send the transaction. Try again, or copy the address."
   },
   "footer": {
-    "copyright": "All rights reserved.",
-    "builtWith": "Built with Nuxt"
+    "cta": "Let's build something worthwhile.",
+    "site": "Site",
+    "more": "More",
+    "elsewhere": "Elsewhere",
+    "source": "Source on GitHub",
+    "copyright": "All rights reserved."
   },
   "error": {
     "notFound": "Page not found",

@@ -1,0 +1,11 @@
+name: Primary expertise
+
+description: Where I go deepest, and what I reach for first.
+
+order: 1
+
+items:
+  - Go
+  - Solidity
+  - Ethereum
+  - PostgreSQL

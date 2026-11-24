@@ -1,14 +1,11 @@
 ---
 title: Crimson
 
-description: Or "where is the neon green?""
+description: Or "where is the neon green?"
 
 date: '2026-11-17'
 
-tags:
-  - blog
-  - ui
-  - design
+category: essays
 ---
 
 Some time ago, I decided to completely rewrite my portfolio. I changed technologies, reorganised components, improved the architecture, and did what every developer eventually does: found perfectly justifiable reasons to rebuild something that was already working.

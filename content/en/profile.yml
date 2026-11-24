@@ -1,10 +1,47 @@
 headline: Finding elegance in chaos, one system at a time.
 
+statement: Software engineer specialising in backend systems, blockchain infrastructure and software architecture.
+
 location: Brazil
 
 biography: |-
-  Hi! I’m Gabriel, I am a Software Engineer with over five years of experience delivering robust digital solutions for companies across the globe. My work spans industries such as telecommunications, cybersecurity, blockchain, and artificial intelligence, equipping me with a strong foundation to solve complex challenges and adapt quickly to new technologies.
+  I'm Gabriel Cardoso, a Brazilian software engineer working at the intersection of backend engineering, blockchain infrastructure and software architecture.
 
-  Skilled in both backend and frontend development, I build scalable applications using modern languages and frameworks. I have hands-on experience with cloud platforms like AWS and GCP, as well as containerisation tools including Docker and Docker Swarm, and learning about Kubernetes. My background also includes database management (MySQL, PostgreSQL, MongoDB, Redis) and blockchain development with Solidity and smart contracts.
+  My professional experience spans financial technology, distributed ledger systems, cybersecurity and enterprise software, working with teams across Brazil, the United States and Australia.
 
-  In addition to my technical expertise, I’m a strong communicator and problem solver who thrives in collaborative, agile environments. I'm well-versed in Scrum, Kanban, and eXtreme Programming, and comfortable working with distributed and multicultural teams. I’m particularly interested in AI and Web 3.0, and always eager to contribute to innovative, high-impact projects.
+  I am particularly interested in Go, Rust, Ethereum, distributed systems and the architectural decisions that make complex software reliable, maintainable and elegant.
+
+  Beyond engineering, I have a deep appreciation for progressive rock, literature, philosophy and history. These interests influence how I approach technology: not merely as a collection of tools, but as a discipline in which structure, precision and creativity coexist.
+
+disciplines:
+  - title: Backend engineering
+    description: APIs, services and data-heavy systems built to stay predictable as they grow.
+    stack:
+      - Go
+      - PostgreSQL
+      - Redis
+      - Distributed systems
+  - title: Blockchain engineering
+    description: Smart contracts, node infrastructure and the services around permissioned and public ledgers.
+    stack:
+      - Solidity
+      - Ethereum
+      - Hyperledger Fabric
+      - Besu
+  - title: Software architecture
+    description: System design, cloud infrastructure and the trade-offs that keep complex software maintainable.
+    stack:
+      - AWS
+      - Google Cloud
+      - Docker
+      - CI/CD
+
+principles:
+  - title: Elegance is subtraction.
+    body: I have always liked the idea that elegance is closely related to the ability to remove what is not necessary — in interfaces, in architectures and in code.
+  - title: Deliberate, not accidental.
+    body: Even seemingly insignificant decisions carry meaning when they are made deliberately. A dependency, a pattern or a colour should be there for a reason I can explain.
+  - title: Constraints are a feature.
+    body: Go taught me to appreciate simplicity; Rust is teaching me to appreciate constraints. Making decisions explicit early is cheaper than discovering them in production.
+  - title: The problem sets the price.
+    body: Not every project needs to pay for complexity. I would not pick Rust for a simple API — I would ship it in Go and move on.

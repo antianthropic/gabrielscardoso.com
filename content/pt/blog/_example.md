@@ -15,10 +15,9 @@ description: Um resumo curto que faz alguém decidir se vale continuar lendo.
 # Formato: "YYYY-MM-DD". A listagem ordena por este campo, do mais recente ao mais antigo.
 date: '2025-08-11'
 
-# Opcional — renderizado como badges. Apague o bloco se não quiser tags.
-tags:
-  - nuxt
-  - typescript
+# Opcional — seção editorial: engineering | architecture | blockchain | essays | notes
+# Alimenta o filtro da página de artigos e as sugestões de "Mais artigos".
+category: engineering
 ---
 
 Tudo abaixo do front matter é o corpo do post, escrito em Markdown.

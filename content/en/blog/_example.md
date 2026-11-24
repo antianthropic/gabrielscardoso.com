@@ -15,10 +15,9 @@ description: A short summary that makes someone decide whether to keep reading.
 # Format: "YYYY-MM-DD". Listings are sorted by this field, newest first.
 date: '2025-08-11'
 
-# Optional — rendered as badges. Delete the block if you do not want tags.
-tags:
-  - nuxt
-  - typescript
+# Optional — editorial section: engineering | architecture | blockchain | essays | notes
+# Drives the filter on the writing page and the "More writing" suggestions.
+category: engineering
 ---
 
 Everything below the front matter is the post body, written in Markdown.

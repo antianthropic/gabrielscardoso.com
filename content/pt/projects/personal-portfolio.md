@@ -4,7 +4,7 @@ association: Projeto pessoal
 link: https://gabrielscardoso.com
 image: /images/projects/personal_portfolio.webp
 startDate: '2024-05'
-featured: true
+featured: false
 translated: true
 ---
 

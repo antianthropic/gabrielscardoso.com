@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import {
   DEFAULT_LOCALE,
+  countCountries,
+  earliestStartDate,
+  formatDate,
   formatDateRange,
+  formatYearRange,
   formatMonthYear,
   getCollectionName,
   getFallbackLocale,
@@ -13,6 +17,7 @@ import {
   documentPdfPath,
   stripFrontmatter,
   stripLocalePrefix,
+  yearsSince,
 } from '#shared/utils'
 
 describe('shared utils', () => {
@@ -137,5 +142,70 @@ describe('shared utils', () => {
 
       expect(items.map((item) => item.id)).toEqual(['a', 'b'])
     })
+  })
+})
+
+describe('formatDate', () => {
+  it('formats a calendar date without shifting it across timezones', () => {
+    expect(formatDate('2026-11-12')).toBe('12 Nov 2026')
+    expect(formatDate('2026-01-01')).toBe('1 Jan 2026')
+  })
+
+  it('follows the locale', () => {
+    expect(formatDate('2026-11-12', 'pt')).toMatch(/^12 de nov\.? de 2026$/)
+  })
+})
+
+describe('formatYearRange', () => {
+  it('collapses a single year and labels ongoing work', () => {
+    expect(formatYearRange('2025-03', '2025-08')).toBe('2025')
+    expect(formatYearRange('2021-09', '2022-09')).toBe('2021 — 2022')
+    expect(formatYearRange('2025-08', undefined, 'Present')).toBe('2025 — Present')
+  })
+})
+
+describe('yearsSince', () => {
+  const now = new Date(2026, 10, 24) // 24 Nov 2026
+
+  it('counts whole years only', () => {
+    expect(yearsSince('2021-09', now)).toBe(5)
+    expect(yearsSince('2021-12', now)).toBe(4)
+    expect(yearsSince('2026-11', now)).toBe(0)
+  })
+
+  it('never goes negative for future dates', () => {
+    expect(yearsSince('2027-01', now)).toBe(0)
+  })
+})
+
+describe('earliestStartDate', () => {
+  it('finds the first start date, or null for no entries', () => {
+    expect(
+      earliestStartDate([
+        { startDate: '2023-01', endDate: '2024-04' },
+        { startDate: '2021-09', endDate: '2022-09' },
+        { startDate: '2025-08' },
+      ]),
+    ).toBe('2021-09')
+    expect(earliestStartDate([])).toBeNull()
+  })
+})
+
+describe('countCountries', () => {
+  it('counts the distinct country after the last dash', () => {
+    expect(
+      countCountries([
+        'Remote — Australia',
+        'Remote — United States',
+        'Remote — Brazil',
+        'Belém — Brazil',
+        'Remote — australia',
+      ]),
+    ).toBe(3)
+  })
+
+  it('treats a location without a dash as the country itself', () => {
+    expect(countCountries(['Portugal', 'Remote — Portugal'])).toBe(1)
+    expect(countCountries([])).toBe(0)
   })
 })

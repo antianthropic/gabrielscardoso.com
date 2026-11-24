@@ -1,14 +1,11 @@
 ---
 title: Carmesim
 
-description: Ou "cadê o verde neon?""
+description: Ou "cadê o verde neon?"
 
 date: '2026-11-17'
 
-tags:
-  - blog
-  - ui
-  - design
+category: essays
 
 translated: true
 ---
@@ -27,7 +24,7 @@ O verde simplesmente aconteceu.
 
 E isso começou a me incomodar.
 
-## Ruptura
+## R - Ruptura
 
 Durante boa parte da minha vida como desenvolvedor, enxerguei meu portfólio como uma extensão do meu trabalho. Um lugar para apresentar projetos, compartilhar conhecimentos, escrever algumas coisas e, eventualmente, convencer alguém de que sei o que estou fazendo.
 
@@ -57,7 +54,7 @@ Não porque fosse feio, inadequado ou ultrapassado.
 
 Mas porque era acidental.
 
-## Essência
+## E - Essência
 
 A resposta, curiosamente, não estava em nenhuma tendência de design, biblioteca de componentes ou combinação sugerida por alguma ferramenta.
 
@@ -93,7 +90,7 @@ O objetivo nunca foi parecer com alguma coisa.
 
 Foi encontrar algo que parecesse comigo.
 
-## Direção
+## D - Direção
 
 Depois de escolher o carmesim, surgiu uma questão bastante prática: como transformar uma cor carregada de significado pessoal em uma identidade visual que também funcione profissionalmente?
 

@@ -16,6 +16,9 @@ export type CollectionBase =
   | 'skills'
   | 'volunteering'
   | 'blog'
+  | 'lab'
+  | 'now'
+  | 'uses'
   | 'cv'
   | 'coverLetter'
 
@@ -60,6 +63,59 @@ export function formatMonthYear(dateStr: string, locale: SupportedLocale = DEFAU
   const [year, month] = dateStr.split('-')
   const date = new Date(Number(year), Number(month) - 1)
   return date.toLocaleDateString(getLocaleLanguageTag(locale), { month: 'short', year: 'numeric' })
+}
+
+/**
+ * Formats a `YYYY-MM-DD` date as "12 Nov 2026". The date is built from its parts rather than
+ * parsed, because `new Date('2026-11-12')` is midnight UTC — which is still the 11th in Brazil.
+ */
+export function formatDate(dateStr: string, locale: SupportedLocale = DEFAULT_LOCALE): string {
+  const [year, month, day] = dateStr.split('-').map(Number)
+  const date = new Date(year ?? 1970, (month ?? 1) - 1, day ?? 1)
+  return date.toLocaleDateString(getLocaleLanguageTag(locale), {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
+}
+
+/** Year span for compact listings: "2025", "2021 — 2022", or "2025 — Present". */
+export function formatYearRange(
+  startDate: string,
+  endDate: string | undefined | null,
+  presentLabel = 'Present',
+): string {
+  const start = startDate.slice(0, 4)
+  if (!endDate) return `${start} — ${presentLabel}`
+  const end = endDate.slice(0, 4)
+  return start === end ? start : `${start} — ${end}`
+}
+
+/** Whole years elapsed since a `YYYY-MM` date, never negative. */
+export function yearsSince(dateStr: string, now: Date = new Date()): number {
+  const [year, month] = dateStr.split('-').map(Number)
+  const months =
+    (now.getFullYear() - (year ?? now.getFullYear())) * 12 + (now.getMonth() + 1 - (month ?? 1))
+  return Math.max(0, Math.floor(months / 12))
+}
+
+/** The earliest `startDate` among dated entries, or `null` when there are none. */
+export function earliestStartDate(entries: DatedEntry[]): string | null {
+  return entries.reduce<string | null>(
+    (earliest, entry) => (!earliest || entry.startDate < earliest ? entry.startDate : earliest),
+    null,
+  )
+}
+
+/**
+ * Counts distinct countries in free-text locations written as "Remote — Australia" or
+ * "Belém — Brazil": the country is whatever follows the last dash.
+ */
+export function countCountries(locations: string[]): number {
+  const countries = locations
+    .map((location) => location.split(/[—–-]/).pop()?.trim().toLowerCase())
+    .filter((country): country is string => Boolean(country))
+  return new Set(countries).size
 }
 
 export function isActive(endDate: string | undefined | null): boolean {

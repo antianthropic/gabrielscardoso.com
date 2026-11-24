@@ -9,6 +9,11 @@ import {
   shortenAddress,
 } from '#shared/ethereum'
 
+const { showLabel = false } = defineProps<{
+  /** Render the label next to the icon instead of keeping it for screen readers only. */
+  showLabel?: boolean
+}>()
+
 const { t } = useI18n()
 const toast = useToast()
 const { account, hasWallet, pending, connect, send, refresh } = useMetaMask()
@@ -76,8 +81,15 @@ async function sendDonation(to: string) {
 
 <template>
   <template v-if="donations.length">
-    <UButton icon="i-lucide-coins" color="neutral" variant="ghost" square @click="openModal">
-      <span class="sr-only">{{ t('support.button') }}</span>
+    <UButton
+      icon="i-lucide-coins"
+      color="neutral"
+      :variant="showLabel ? 'link' : 'ghost'"
+      :square="!showLabel"
+      :class="showLabel ? 'px-0 text-neutral-300 hover:text-primary' : undefined"
+      @click="openModal"
+    >
+      <span :class="showLabel ? undefined : 'sr-only'">{{ t('support.button') }}</span>
     </UButton>
 
     <UModal v-model:open="isOpen" class="max-h-[85dvh]">

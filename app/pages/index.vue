@@ -1,20 +1,42 @@
 <script setup lang="ts">
 import { siteConfig } from '#shared/site.config'
+import { readingTimeMinutes } from '#shared/reading-time'
+import { countCountries, earliestStartDate, yearsSince } from '#shared/utils'
 
 const profile = await useProfile()
-const skills =
-  (await useContentItems<{ name: string; description: string; icons: string[] }>('skills')) ?? []
+const experiences =
+  (await useContentItems<{ location: string; startDate: string; endDate?: string }>(
+    'experiences',
+  )) ?? []
 
 const { locale, t } = useI18n()
 const localePath = useLocalePath()
 
-const { data: localizedProjects } = await useAsyncData(
-  `featured-projects-${locale.value}`,
+const { data: projects } = await useAsyncData(
+  `home-projects-${locale.value}`,
   () =>
     queryLocaleCollection('projects', (collection) =>
-      queryCollection(collection).where('featured', '=', true).all(),
+      queryCollection(collection)
+        .select(
+          'path',
+          'title',
+          'association',
+          'summary',
+          'stack',
+          'startDate',
+          'endDate',
+          'featured',
+          'order',
+        )
+        .all(),
     ),
   { watch: [locale] },
+)
+
+const featuredProjects = computed(() =>
+  (projects.value ?? [])
+    .filter((project) => project.featured)
+    .sort((a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER)),
 )
 
 const { data: latestPosts } = await useAsyncData(
@@ -23,76 +45,104 @@ const { data: latestPosts } = await useAsyncData(
     const items = await queryLocaleCollection('blog', (collection) =>
       queryCollection(collection).order('date', 'DESC').all(),
     )
-    return items.slice(0, 3)
+    return items.slice(0, 3).map((post) => ({
+      path: post.path,
+      title: post.title,
+      description: post.description,
+      date: post.date,
+      category: post.category,
+      readingTime: readingTimeMinutes(post.body),
+    }))
   },
   { watch: [locale] },
 )
 
+/** Counted from content, so the numbers keep themselves honest as entries are added. */
+const stats = computed(() => {
+  const firstStart = earliestStartDate(experiences)
+  return [
+    {
+      value: firstStart ? `${yearsSince(firstStart)}+` : null,
+      label: t('home.stats.years'),
+    },
+    { value: projects.value?.length || null, label: t('home.stats.projects') },
+    {
+      value: countCountries(experiences.map((experience) => experience.location)) || null,
+      label: t('home.stats.countries'),
+    },
+  ].filter((stat) => stat.value !== null)
+})
+
 useSeoMeta({
   title: t('site.role'),
-  description: profile?.headline || siteConfig.description,
+  description: profile?.statement || siteConfig.description,
 })
 </script>
 
 <template>
   <div>
-    <HeroSection v-if="profile" :headline="profile.headline" :location="profile.location" />
+    <HeroSection
+      v-if="profile"
+      :statement="profile.statement"
+      :headline="profile.headline"
+      :location="profile.location"
+    />
 
-    <SkillsSection v-if="skills.length" :skills="skills" />
-
-    <section v-if="localizedProjects?.length" class="pb-20">
+    <section v-if="stats.length" :aria-label="t('home.stats.label')">
       <UContainer>
-        <h2 class="mb-8 text-center text-3xl font-bold text-neutral-100">
-          {{ $t('home.featuredProjects') }}
-        </h2>
-        <div class="grid gap-6 md:grid-cols-2">
-          <ProjectCard
-            v-for="project in localizedProjects"
-            :key="project.path"
-            :title="project.title"
-            :association="project.association"
-            :link="project.link"
-            :image="project.image"
-            :start-date="project.startDate"
-            :end-date="project.endDate"
-            :to="project.path"
-          />
-        </div>
-        <div class="mt-8 text-center">
-          <UButton :to="localePath('/projects')" color="primary" variant="soft">
-            {{ $t('home.viewAllProjects') }}
-          </UButton>
-        </div>
+        <dl class="grid grid-cols-3 divide-x divide-neutral-800 border-b border-neutral-800">
+          <div
+            v-for="stat in stats"
+            :key="stat.label"
+            class="flex flex-col py-8 pr-4 pl-4 first:pl-0"
+          >
+            <dt class="meta order-2 mt-2">{{ stat.label }}</dt>
+            <dd class="order-1 font-serif text-4xl font-medium text-neutral-100 md:text-5xl">
+              {{ stat.value }}
+            </dd>
+          </div>
+        </dl>
       </UContainer>
     </section>
 
-    <section v-if="latestPosts?.length" class="pb-20">
+    <DisciplinesSection v-if="profile?.disciplines?.length" :disciplines="profile.disciplines" />
+
+    <section v-if="featuredProjects.length" class="pb-20" aria-labelledby="work-heading">
       <UContainer>
-        <h2 class="mb-8 text-center text-3xl font-bold text-neutral-100">
-          {{ $t('home.lastPublications') }}
-        </h2>
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <Motion
-            v-for="(post, index) in latestPosts"
+        <SectionHeading
+          id="work-heading"
+          index="02"
+          :label="t('home.selectedWork.label')"
+          :title="t('home.selectedWork.title')"
+          :to="localePath('/projects')"
+          :link-label="t('home.selectedWork.viewAll')"
+        />
+        <WorkList :projects="featuredProjects" />
+      </UContainer>
+    </section>
+
+    <section v-if="latestPosts?.length" class="pb-24" aria-labelledby="writing-heading">
+      <UContainer>
+        <SectionHeading
+          id="writing-heading"
+          index="03"
+          :label="t('home.writing.label')"
+          :title="t('home.writing.title')"
+          :to="localePath('/blog')"
+          :link-label="t('home.writing.viewAll')"
+        />
+        <div class="divide-y divide-neutral-800 border-y border-neutral-800">
+          <PostListItem
+            v-for="post in latestPosts"
             :key="post.path"
-            :initial="{ opacity: 0, y: 20 }"
-            :while-in-view="{ opacity: 1, y: 0 }"
-            :viewport="{ once: true }"
-            :transition="{ duration: 0.4, delay: index * 0.1 }"
-          >
-            <BlogPostCard
-              :title="post.title"
-              :description="post.description"
-              :date="post.date"
-              :tags="post.tags"
-              :to="post.path"
-            />
-          </Motion>
-        </div>
-        <div class="mt-8 text-center">
-          <UButton :to="localePath('/blog')" color="primary" variant="soft">
-            {{ $t('home.viewAllPosts') }}
-          </UButton>
+            level="h3"
+            :title="post.title"
+            :description="post.description"
+            :date="post.date"
+            :category="post.category"
+            :reading-time="post.readingTime"
+            :to="post.path"
+          />
         </div>
       </UContainer>
     </section>

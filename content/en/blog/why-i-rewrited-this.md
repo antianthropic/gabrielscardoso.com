@@ -5,10 +5,7 @@ description: A dated website, a deployment that blew up, and a bruised ego. Thre
 
 date: '2026-08-11'
 
-tags:
-  - laravel
-  - nuxt
-  - deploy
+category: essays
 ---
 
 Let me save you some time: of the three reasons I threw my previous portfolio in the bin, two are technical and would survive a meeting. The third is a tantrum. I shall begin with the respectable ones, so as to preserve a shred of dignity before the confession.

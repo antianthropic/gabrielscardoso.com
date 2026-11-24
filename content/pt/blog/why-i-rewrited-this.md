@@ -5,10 +5,7 @@ description: Um site datado, um deploy que explodiu e um ego ferido. Três motiv
 
 date: '2026-08-11'
 
-tags:
-  - laravel
-  - nuxt
-  - deploy
+category: essays
 
 translated: true
 ---

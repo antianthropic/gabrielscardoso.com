@@ -1,24 +1,26 @@
-# Modelo — copie, renomeie (ex.: `frontend.yml`) e preencha.
+# Modelo — copie, renomeie (ex.: `primary.yml`) e preencha.
 # Arquivos que começam com `_` nunca são indexados, então este aqui não vai para o site.
 # Use o MESMO nome de arquivo usado em `content/en/skills/`.
 #
-# Renderizado como card na seção "Habilidades e Interesses" da home.
+# Cada arquivo é um nível da stack, exibido em "Especialidades" na página Sobre.
+# Os níveis separam especialização de amplitude: mantenha "Especialização principal"
+# curta e coloque o que ainda está sendo aprendido em "Explorando atualmente".
 
-# Nome do grupo, exibido como título do card.
-name: Frontend
+# Nome do nível, exibido como título.
+name: Especialização principal
 
-# Uma ou duas frases descrevendo o grupo.
-description: Interfaces que continuam rápidas e acessíveis conforme crescem.
+# Opcional — uma frase curta abaixo do título.
+description: Onde vou mais fundo, e o que uso primeiro.
 
-# Slugs do Iconify `logos` SEM o prefixo `logos:` — `vue` renderiza `i-logos-vue`.
-# Consulte os slugs disponíveis em https://icones.js.org/collection/logos
-# Slugs desconhecidos são ignorados silenciosamente, sem quebrar o build.
-icons:
-  - typescript
-  - vue
-  - nuxt
-  - tailwindcss
-  - vitejs
+# Posição na página; menor vem primeiro.
+order: 1
+
+# Tecnologias, escritas como devem aparecer. Texto simples, sem ícones.
+items:
+  - Go
+  - Solidity
+  - Ethereum
+  - PostgreSQL
 
 # Opcional — marca este arquivo como tradução do original em inglês.
 translated: true

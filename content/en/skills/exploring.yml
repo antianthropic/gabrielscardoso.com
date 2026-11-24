@@ -1,0 +1,9 @@
+name: Currently exploring
+
+description: Learnt in the open. Interest, not seniority.
+
+order: 3
+
+items:
+  - Rust
+  - Kubernetes

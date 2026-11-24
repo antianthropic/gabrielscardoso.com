@@ -45,6 +45,24 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  // Registered by Nuxt UI. Every family is downloaded at build time and served from this domain,
+  // so there is no render-blocking request to a third-party stylesheet.
+  fonts: {
+    defaults: {
+      subsets: ['latin', 'latin-ext'],
+    },
+    families: [
+      {
+        name: 'Newsreader',
+        provider: 'google',
+        weights: [400, 500, 600],
+        styles: ['normal', 'italic'],
+      },
+      { name: 'Inter', provider: 'google', weights: [400, 500, 600, 700] },
+      { name: 'IBM Plex Mono', provider: 'google', weights: [400, 500] },
+    ],
+  },
+
   content: {
     experimental: {
       // better-sqlite3 fails to load its native binding on Vercel's
@@ -82,10 +100,21 @@ export default defineNuxtConfig({
     disallow: ['/_studio', '/api'],
   },
 
+  sitemap: {
+    // Sections that only exist once they have content: `/now` and `/uses` 404 until their
+    // `index.md` is written, and the lab index is empty until its first entry. Page files are
+    // discovered regardless, so delete a section's paths here once it is published.
+    exclude: ['/now', '/pt/now', '/uses', '/pt/uses', '/lab', '/pt/lab'],
+  },
+
   schemaOrg: {
     identity: {
       type: 'Person',
       name: siteConfig.name,
+      alternateName: siteConfig.repository.owner,
+      description: siteConfig.description,
+      jobTitle: siteConfig.jobTitle,
+      knowsAbout: siteConfig.knowsAbout,
       url: siteUrl,
       image: gravatarUrl(siteConfig.avatar.gravatarHash, 512),
       sameAs: siteConfig.socials.map((social) => social.href),
@@ -187,5 +216,8 @@ export default defineNuxtConfig({
   routeRules: {
     '/_studio/**': { ssr: true },
     '/api/**': { cors: true },
+    // "Résumé" is what international recruiters type; the document itself lives at `/cv`.
+    '/resume': { redirect: { to: '/cv', statusCode: 301 } },
+    '/pt/resume': { redirect: { to: '/pt/cv', statusCode: 301 } },
   },
 })

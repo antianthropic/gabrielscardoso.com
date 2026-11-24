@@ -1,21 +1,23 @@
-# Template — copy it, rename it (e.g. `frontend.yml`) and fill it in.
+# Template — copy it, rename it (e.g. `primary.yml`) and fill it in.
 # Files starting with `_` are never indexed, so this file never reaches the site.
 # Create the matching file in `content/pt/skills/` using the SAME filename.
 #
-# Rendered as a card in the "Skills & Interests" section on the home page.
+# Each file is one tier of the stack, rendered under "Expertise" on the about page.
+# Tiers separate specialisation from breadth: keep "Primary expertise" short, and
+# put anything still being learnt under "Currently exploring" instead.
 
-# Group name shown as the card title.
-name: Frontend
+# Tier name shown as the heading.
+name: Primary expertise
 
-# One or two sentences describing the group.
-description: Interfaces that stay fast and accessible as they grow.
+# Optional — one short sentence under the heading.
+description: Where I go deepest, and what I reach for first.
 
-# Iconify `logos` slugs WITHOUT the `logos:` prefix — `vue` renders `i-logos-vue`.
-# Browse the available slugs at https://icones.js.org/collection/logos
-# Unknown slugs are skipped silently instead of breaking the build.
-icons:
-  - typescript
-  - vue
-  - nuxt
-  - tailwindcss
-  - vitejs
+# Position on the page; lower comes first.
+order: 1
+
+# Technologies, written as they should read. Plain text, no icons.
+items:
+  - Go
+  - Solidity
+  - Ethereum
+  - PostgreSQL

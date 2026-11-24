@@ -2,7 +2,18 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@nuxt/test-utils/playwright'
 import { PDFDocument } from 'pdf-lib'
 
-const pages = ['/', '/about', '/projects', '/blog', '/contact', '/cv', '/cover-letter']
+const pages = [
+  '/',
+  '/about',
+  '/projects',
+  '/projects/ativos-de-sustentabilidade-caixa',
+  '/blog',
+  '/blog/rust-first-impressions',
+  '/lab',
+  '/contact',
+  '/cv',
+  '/cover-letter',
+]
 
 for (const path of pages) {
   test(`english page ${path} loads and is accessible`, async ({ page, goto }) => {
@@ -125,6 +136,122 @@ for (const path of ['/cover-letter.pdf', '/pt/cover-letter.pdf']) {
     expect(pdf.getAuthor()).toBe('Gabriel Santos Cardoso')
   })
 }
+
+test('home leads with the statement, selected work and writing', async ({ page, goto }) => {
+  await goto('/', { waitUntil: 'hydration' })
+
+  await expect(page.locator('h1')).toContainText(/backend systems, blockchain infrastructure/i)
+  await expect(page.getByText('21st Century Schizoid Dev')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Engineering in practice.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Notes from the chaos.' })).toBeVisible()
+})
+
+test('primary navigation exposes the main sections and hides empty ones', async ({
+  page,
+  goto,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await goto('/blog/rust-first-impressions', { waitUntil: 'hydration' })
+
+  const nav = page.getByRole('navigation', { name: 'Primary navigation' })
+  for (const label of ['About', 'Work', 'Writing', 'Résumé']) {
+    await expect(nav.getByRole('link', { name: label, exact: true })).toBeVisible()
+  }
+  // A detail page keeps its section marked as current.
+  await expect(nav.getByRole('link', { name: 'Writing', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
+  // The lab has no entries yet, so it stays out of the navigation.
+  await expect(nav.getByRole('link', { name: 'Lab', exact: true })).toHaveCount(0)
+})
+
+test('writing can be filtered by category through the query string', async ({ page, goto }) => {
+  await goto('/blog?category=engineering', { waitUntil: 'hydration' })
+
+  await expect(page.getByRole('heading', { level: 2, name: /Rust/ })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2, name: 'Crimson' })).toHaveCount(0)
+})
+
+test('articles show reading time and a table of contents', async ({ page, goto }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await goto('/blog/rust-first-impressions', { waitUntil: 'hydration' })
+
+  await expect(page.getByText(/\d+ min read/).first()).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'More writing' })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Cargo: hang on/ }).first()).toBeVisible()
+})
+
+test('/resume redirects to the curriculum vitae', async ({ request }) => {
+  const response = await request.get('/resume', { maxRedirects: 0 })
+  expect(response.status()).toBe(301)
+  expect(response.headers()['location']).toBe('/cv')
+})
+
+for (const [path, type, root] of [
+  ['/feed.xml', 'application/rss+xml', '<rss version="2.0"'],
+  ['/atom.xml', 'application/atom+xml', '<feed xmlns="http://www.w3.org/2005/Atom"'],
+  ['/pt/feed.xml', 'application/rss+xml', '<rss version="2.0"'],
+  ['/pt/atom.xml', 'application/atom+xml', '<feed xmlns="http://www.w3.org/2005/Atom"'],
+] as const) {
+  test(`${path} serves the blog as a feed`, async ({ request }) => {
+    const response = await request.get(path)
+    expect(response.status()).toBe(200)
+    expect(response.headers()['content-type']).toContain(type)
+
+    const body = await response.text()
+    expect(body).toContain(root)
+    expect(body).toContain('/blog/rust-first-impressions')
+  })
+}
+
+test('pages advertise the feeds for autodiscovery', async ({ page, goto }) => {
+  await goto('/', { waitUntil: 'hydration' })
+  await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveAttribute(
+    'href',
+    '/feed.xml',
+  )
+})
+
+/**
+ * Every internal link must point at a page in the site's inventory — the sitemap, built from page
+ * files and content — or at a file route that answers. Checking against the sitemap instead of
+ * fetching every page keeps the test inside the production rate limit (nuxt-security allows 150
+ * requests per IP every five minutes), which a page-by-page crawl would exhaust.
+ */
+test('internal links on the main pages all resolve', async ({ page, goto, request }) => {
+  const inventory = new Set<string>()
+  const index = await (await request.get('/sitemap_index.xml')).text()
+  for (const [, sitemapUrl] of index.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const sitemap = await (await request.get(new URL(sitemapUrl!).pathname)).text()
+    for (const [, loc] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+      inventory.add(new URL(loc!).pathname)
+    }
+  }
+  expect(inventory.size).toBeGreaterThan(10)
+
+  const links = new Set<string>()
+  for (const path of ['/', '/about', '/projects', '/blog', '/pt', '/pt/blog']) {
+    await goto(path, { waitUntil: 'hydration' })
+    const hrefs = await page.$$eval('a[href^="/"]', (anchors) =>
+      anchors.map((anchor) => anchor.getAttribute('href') ?? ''),
+    )
+    for (const href of hrefs) {
+      const target = href.split(/[?#]/)[0]
+      if (target && !target.startsWith('/_')) links.add(target)
+    }
+  }
+
+  const broken: string[] = []
+  for (const link of links) {
+    if (inventory.has(link)) continue
+    // Not a page in the sitemap: feeds, PDFs, redirects. Those few are fetched for real.
+    const response = await request.get(link)
+    if (response.status() >= 400) broken.push(`${link} → ${response.status()}`)
+  }
+
+  expect(broken).toEqual([])
+})
 
 test('404 page renders custom error', async ({ page, goto }) => {
   await goto('/this-page-does-not-exist', { waitUntil: 'hydration' })

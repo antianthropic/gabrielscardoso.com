@@ -21,59 +21,48 @@ const { t, locale } = useI18n()
 </script>
 
 <template>
-  <section class="py-12">
-    <h2 class="mb-8 text-2xl font-bold text-neutral-100">{{ title }}</h2>
+  <section class="py-10">
+    <h2 class="mb-6 font-serif text-2xl font-medium text-neutral-100">{{ title }}</h2>
 
-    <div class="relative space-y-0">
-      <div
-        v-for="(item, index) in items"
-        :key="item.id"
-        class="relative flex gap-6 pb-10 last:pb-0"
-      >
-        <div class="flex flex-col items-center">
-          <div class="h-3 w-3 rounded-full bg-crimson ring-4 ring-wine/50" />
-          <div
-            v-if="index < items.length - 1"
-            class="mt-2 w-px flex-1 bg-neutral-800"
-            aria-hidden="true"
-          />
+    <ol class="divide-y divide-neutral-800 border-y border-neutral-800">
+      <li v-for="item in items" :key="item.id" class="py-5">
+        <div class="grid gap-1 md:grid-cols-[1fr_auto] md:gap-6">
+          <div>
+            <h3 class="font-medium text-neutral-100">{{ item.title }}</h3>
+            <p class="text-sm text-neutral-300">{{ item.subtitle }}</p>
+          </div>
+          <p class="meta md:text-right">
+            {{
+              formatDateRange(
+                item.startDate,
+                item.endDate,
+                t('about.present'),
+                locale as SupportedLocale,
+              )
+            }}
+            <span v-if="item.badge" class="block text-neutral-500">{{ item.badge }}</span>
+          </p>
         </div>
 
-        <Motion
-          class="flex-1 pb-2"
-          :initial="{ opacity: 0, x: -10 }"
-          :while-in-view="{ opacity: 1, x: 0 }"
-          :viewport="{ once: true }"
-          :transition="{ duration: 0.4, delay: index * 0.05 }"
-        >
-          <UCard class="glass">
-            <div class="flex flex-wrap items-start justify-between gap-2">
-              <div>
-                <h3 class="font-semibold text-neutral-100">{{ item.title }}</h3>
-                <p class="text-sm text-neutral-300">{{ item.subtitle }}</p>
-              </div>
-              <div class="flex flex-col items-end gap-1">
-                <UBadge v-if="item.badge" color="neutral" variant="subtle" size="sm">
-                  {{ item.badge }}
-                </UBadge>
-                <span class="text-xs text-neutral-500">
-                  {{
-                    formatDateRange(
-                      item.startDate,
-                      item.endDate,
-                      t('about.present'),
-                      locale as SupportedLocale,
-                    )
-                  }}
-                </span>
-              </div>
-            </div>
-            <div class="prose prose-invert prose-sm mt-3 max-w-none text-neutral-400">
-              <MDC :value="item.description" tag="div" />
-            </div>
-          </UCard>
-        </Motion>
-      </div>
-    </div>
+        <!-- The full description belongs to the résumé; here it stays one click away. -->
+        <details v-if="item.description" class="group mt-3">
+          <summary
+            class="inline-flex cursor-pointer list-none items-center gap-1 text-sm text-neutral-400 transition-colors duration-200 hover:text-primary [&::-webkit-details-marker]:hidden"
+          >
+            {{ t('about.details') }}
+            <UIcon
+              name="i-lucide-chevron-down"
+              class="size-4 transition-transform duration-200 group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
+          <div
+            class="mt-3 max-w-3xl text-sm leading-6 text-neutral-300 [&_li]:my-1.5 [&_ul]:list-disc [&_ul]:pl-5"
+          >
+            <MDC :value="item.description" tag="div" />
+          </div>
+        </details>
+      </li>
+    </ol>
   </section>
 </template>

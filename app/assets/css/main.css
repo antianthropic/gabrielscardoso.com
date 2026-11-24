@@ -1,10 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import 'tailwindcss';
 @import '@nuxt/ui';
 
+/**
+ * Editorial typography. @nuxt/fonts (registered by Nuxt UI, configured in `nuxt.config.ts`)
+ * downloads these at build time and serves them from this domain, so no page waits on a
+ * third-party stylesheet.
+ *
+ * - Serif   — Newsreader: display type, headings, the voice of the site.
+ * - Sans    — Inter: interface and body copy.
+ * - Mono    — IBM Plex Mono: technical labels, stacks, dates and code.
+ */
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-serif: 'Newsreader', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/*
+ * Layout and shape. Content tops out at 72rem (1152px) and long-form text at 45rem (720px);
+ * corners stay between 0 and 6px (Nuxt UI derives every radius from `--ui-radius`).
+ */
+:root {
+  --ui-container: 72rem;
+  --ui-radius: 0.1875rem;
 }
 
 /**
@@ -73,6 +91,12 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   @apply bg-obsidian text-ivory antialiased;
 }
@@ -103,13 +127,36 @@ body {
     radial-gradient(ellipse 65vw 50vh at 50% 100%, rgb(90 16 32 / 0.25), transparent 65%);
 }
 
-/* The signature: crimson lifted just enough to read as display type on obsidian (large text, ≥3:1). */
-.text-signature {
-  @apply bg-linear-to-r from-crimson-500 to-crimson-400 bg-clip-text text-transparent;
-}
-
 .glass {
   @apply border border-neutral-800/80 bg-neutral-900/50 backdrop-blur-md;
+}
+
+/* Layered as components so a utility on the same element (`text-neutral-400`) still wins. */
+@layer components {
+  /* Small mono label above a heading: "01 — Expertise", "Selected work", a date. */
+  .eyebrow {
+    @apply font-mono text-xs font-medium tracking-[0.16em] text-primary uppercase;
+  }
+
+  /* Technical metadata: stacks, dates, reading times. */
+  .meta {
+    @apply font-mono text-xs text-neutral-400;
+  }
+
+  /* Inline editorial link: ivory text, crimson underline that fills in on hover. */
+  .link-editorial {
+    @apply text-neutral-100 underline decoration-crimson-500/60 decoration-1 underline-offset-4 transition-colors duration-200 hover:text-primary hover:decoration-crimson-400;
+  }
+}
+
+/* Long-form text (articles, case studies, notes): serif headings over a sans body. */
+.article-body :where(h2, h3) {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+.article-body :where(h2) {
+  @apply font-medium;
 }
 
 /* Prose renders CV contact details as links; the default is too dim against the document card. */

@@ -1,12 +1,49 @@
 headline: Encontrando elegância no caos, um sistema de cada vez.
 
+statement: Engenheiro de software especializado em sistemas backend, infraestrutura blockchain e arquitetura de software.
+
 location: Brasil
 
 biography: |-
-  Olá! Sou Gabriel, Engenheiro de Software com mais de cinco anos de experiência entregando soluções digitais robustas para empresas ao redor do mundo. Atuo em setores como telecomunicações, cibersegurança, blockchain e inteligência artificial, o que me dá uma base sólida para resolver problemas complexos e me adaptar rapidamente a novas tecnologias.
+  Sou Gabriel Cardoso, engenheiro de software brasileiro, e atuo na interseção entre engenharia backend, infraestrutura blockchain e arquitetura de software.
 
-  Habilidoso tanto no backend quanto no frontend, construo aplicações escaláveis com linguagens e frameworks modernos. Tenho experiência prática com plataformas cloud como AWS e GCP, além de ferramentas de containerização como Docker e Docker Swarm, e estou aprendendo Kubernetes. Minha formação também inclui gestão de bancos de dados (MySQL, PostgreSQL, MongoDB, Redis) e desenvolvimento blockchain com Solidity e smart contracts.
+  Minha experiência profissional abrange tecnologia financeira, sistemas de registro distribuído, cibersegurança e software corporativo, em equipes no Brasil, nos Estados Unidos e na Austrália.
 
-  Além da expertise técnica, sou um comunicador e resolvedor de problemas que se dá bem em ambientes colaborativos e ágeis. Domino Scrum, Kanban e eXtreme Programming, e me sinto confortável trabalhando com times distribuídos e multiculturais. Tenho interesse especial em IA e Web 3.0, e estou sempre disposto a contribuir com projetos inovadores e de alto impacto.
+  Tenho interesse particular em Go, Rust, Ethereum, sistemas distribuídos e nas decisões arquiteturais que tornam um software complexo confiável, sustentável e elegante.
+
+  Além da engenharia, tenho profundo apreço por rock progressivo, literatura, filosofia e história. Esses interesses influenciam a forma como encaro a tecnologia: não apenas como um conjunto de ferramentas, mas como uma disciplina em que estrutura, precisão e criatividade coexistem.
+
+disciplines:
+  - title: Backend
+    description: APIs, serviços e sistemas intensivos em dados, construídos para continuar previsíveis à medida que crescem.
+    stack:
+      - Go
+      - PostgreSQL
+      - Redis
+      - Sistemas distribuídos
+  - title: Blockchain
+    description: Smart contracts, infraestrutura de nós e os serviços em torno de redes permissionadas e públicas.
+    stack:
+      - Solidity
+      - Ethereum
+      - Hyperledger Fabric
+      - Besu
+  - title: Engenharia/Arquitetura de software
+    description: Design de sistemas, infraestrutura em nuvem e os trade-offs que mantêm um software complexo sustentável.
+    stack:
+      - AWS
+      - GCP
+      - Docker
+      - CI/CD
+
+principles:
+  - title: Elegância é subtração.
+    body: Sempre gostei da ideia de que a elegância está intimamente ligada à capacidade de remover o que não é necessário — em interfaces, em arquiteturas e em código.
+  - title: Deliberado, não acidental.
+    body: Mesmo decisões aparentemente insignificantes ganham significado quando são tomadas de forma deliberada. Uma dependência, um padrão ou uma cor devem estar ali por um motivo que eu consiga explicar.
+  - title: Restrições são uma funcionalidade.
+    body: Go me ensinou a apreciar a simplicidade; Rust está me ensinando a apreciar as restrições. Tornar decisões explícitas cedo custa menos do que descobri-las em produção.
+  - title: O problema define o preço.
+    body: Nem todo projeto precisa pagar pela complexidade. Eu não escolheria Rust para uma API simples — entregaria em Go e seguiria em frente.
 
 translated: true

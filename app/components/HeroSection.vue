@@ -3,6 +3,9 @@ import { siteConfig } from '#shared/site.config'
 import { gravatarUrl } from '#shared/utils'
 
 const props = defineProps<{
+  /** What kind of engineer this is, in one sentence. Falls back to the job title. */
+  statement?: string
+  /** The conceptual axis of the site, set in italic under the statement. */
   headline?: string
   location: string
 }>()
@@ -10,71 +13,76 @@ const props = defineProps<{
 const { t } = useI18n()
 const localePath = useLocalePath()
 
-const avatarSrc = gravatarUrl(siteConfig.avatar.gravatarHash, 512)
+const avatarSrc = gravatarUrl(siteConfig.avatar.gravatarHash, 320)
 </script>
 
 <template>
-  <section class="flex min-h-[calc(100vh-4rem)] items-center px-4">
-    <UContainer class="max-w-6xl">
-      <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+  <section
+    class="flex min-h-[calc(100svh-var(--ui-header-height))] items-center border-b border-neutral-800/80 py-16"
+  >
+    <!--
+      Fills the first screen below the fixed header, so the rest of the page only starts after a
+      scroll. `svh` is the viewport with the mobile browser bars showing, so nothing peeks in there.
+    -->
+    <UContainer class="w-full">
+      <div class="grid items-center gap-8 md:grid-cols-[1fr_auto] md:gap-16">
         <Motion
-          class="order-2 text-center lg:order-1 lg:text-left"
-          :initial="{ opacity: 0, x: -24 }"
-          :animate="{ opacity: 1, x: 0 }"
-          :transition="{ duration: 0.6 }"
+          :initial="{ opacity: 0, y: 8 }"
+          :animate="{ opacity: 1, y: 0 }"
+          :transition="{ duration: 0.25 }"
         >
+          <p class="eyebrow">{{ siteConfig.tagline }}</p>
+
           <h1
-            class="font-sans text-4xl font-bold tracking-tight text-neutral-100 md:text-5xl lg:text-6xl"
+            class="mt-6 max-w-3xl font-serif text-4xl leading-[1.1] font-medium tracking-tight text-neutral-100 sm:text-5xl lg:text-6xl"
           >
-            {{ t('home.greeting') }}
-            <br />
-            {{ t('home.iam') }}
-            <span class="text-signature">{{ siteConfig.nickname }}</span>
-            <br />
-            {{ t('home.role') }}
+            {{ props.statement || t('site.role') }}
           </h1>
 
-          <p v-if="props.headline" class="mt-5 text-lg text-neutral-300 md:text-xl">
+          <p
+            v-if="props.headline"
+            class="mt-6 max-w-2xl font-serif text-xl text-neutral-300 italic md:text-2xl"
+          >
             {{ props.headline }}
           </p>
 
-          <p class="mt-5 text-lg text-neutral-400 md:text-xl">
-            {{ t('home.locationPrefix') }}
-            <span class="font-medium text-neutral-100">{{ props.location }}</span
-            >.
+          <p class="meta mt-6">
+            {{ t('home.basedIn', { location: props.location }) }}
           </p>
 
-          <div class="mt-8 flex justify-center lg:justify-start">
-            <UButton :to="localePath('/contact')" size="lg" color="primary">
-              {{ t('home.cta') }}
+          <div class="mt-10 flex flex-wrap gap-3">
+            <UButton
+              :to="localePath('/projects')"
+              size="lg"
+              color="primary"
+              trailing-icon="i-lucide-arrow-right"
+            >
+              {{ t('home.exploreWork') }}
+            </UButton>
+            <UButton :to="localePath('/cv')" size="lg" color="neutral" variant="outline">
+              {{ t('home.resume') }}
             </UButton>
           </div>
         </Motion>
 
+        <!-- On phones the portrait leads the hero; from `md` up it sits in its own column on the right. -->
         <Motion
-          class="order-1 flex justify-center lg:order-2 lg:justify-end"
-          :initial="{ opacity: 0, x: 24 }"
-          :animate="{ opacity: 1, x: 0 }"
-          :transition="{ duration: 0.6, delay: 0.1 }"
+          class="order-first md:order-none"
+          :initial="{ opacity: 0 }"
+          :animate="{ opacity: 1 }"
+          :transition="{ duration: 0.25, delay: 0.05 }"
         >
-          <div class="relative mx-auto size-48 sm:size-52 lg:size-60">
-            <div class="absolute -inset-3 rounded-full bg-wine/60 blur-2xl" aria-hidden="true" />
-
-            <div
-              class="relative size-full overflow-hidden rounded-full ring-2 ring-crimson/60 shadow-xl shadow-black/40"
-            >
-              <img
-                :src="avatarSrc"
-                :alt="siteConfig.name"
-                width="240"
-                height="240"
-                class="size-full object-cover"
-                fetchpriority="high"
-              />
-            </div>
-
+          <div class="relative size-28 sm:size-32 md:size-44 lg:size-52">
+            <img
+              :src="avatarSrc"
+              :alt="siteConfig.name"
+              width="208"
+              height="208"
+              class="size-full rounded-full object-cover ring-1 ring-neutral-700"
+              fetchpriority="high"
+            />
             <span
-              class="absolute right-[11%] bottom-[11%] size-3.5 rounded-full bg-crimson ring-4 ring-obsidian"
+              class="absolute right-[9%] bottom-[9%] size-3 rounded-full bg-crimson ring-4 ring-obsidian"
               aria-hidden="true"
             />
           </div>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { hasBody } from '#shared/reading-time'
 import { formatDateRange } from '#shared/utils'
 import type { SupportedLocale } from '#shared/utils'
 
@@ -20,9 +21,21 @@ if (!project.value) {
 
 const siteUrl = useRuntimeConfig().public.siteUrl
 
+const caseStudy = computed(() => hasBody(project.value?.body))
+const period = computed(() =>
+  project.value
+    ? formatDateRange(
+        project.value.startDate,
+        project.value.endDate,
+        t('about.present'),
+        locale.value as SupportedLocale,
+      )
+    : '',
+)
+
 useSeoMeta({
   title: project.value.title,
-  description: project.value.description?.slice(0, 160),
+  description: (project.value.summary || project.value.description)?.slice(0, 160),
   ...(project.value.image && {
     ogImage: new URL(project.value.image, siteUrl).href,
     // Dimensions are unknown per project, so drop the site-wide 1200x630 hints.
@@ -44,54 +57,67 @@ useSchemaOrg([
 </script>
 
 <template>
-  <article v-if="project" class="py-12">
-    <UContainer class="max-w-3xl">
-      <UButton
+  <article v-if="project" class="py-16 md:py-20">
+    <UContainer>
+      <NuxtLink
         :to="localePath('/projects')"
-        color="neutral"
-        variant="ghost"
-        icon="i-lucide-arrow-left"
-        class="mb-8"
+        class="meta inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-primary"
       >
-        {{ t('projects.title') }}
-      </UButton>
+        <UIcon name="i-lucide-arrow-left" class="size-3.5" aria-hidden="true" />
+        {{ t('projects.back') }}
+      </NuxtLink>
 
-      <header class="mb-8">
-        <h1 class="text-4xl font-bold text-neutral-100">{{ project.title }}</h1>
-        <p class="mt-2 text-neutral-300">{{ project.association }}</p>
-        <p class="mt-2 text-sm text-neutral-500">
-          {{
-            formatDateRange(
-              project.startDate,
-              project.endDate,
-              t('about.present'),
-              locale as SupportedLocale,
-            )
-          }}
+      <header class="mt-8 max-w-3xl">
+        <p class="eyebrow">{{ project.association }}</p>
+        <h1
+          class="mt-3 font-serif text-4xl font-medium tracking-tight text-neutral-100 md:text-5xl"
+        >
+          {{ project.title }}
+        </h1>
+        <p v-if="project.summary" class="mt-5 text-xl leading-8 text-neutral-300">
+          {{ project.summary }}
         </p>
       </header>
+
+      <dl class="mt-10 grid gap-6 border-y border-neutral-800 py-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div v-if="project.role">
+          <dt class="eyebrow text-neutral-500">{{ t('projects.role') }}</dt>
+          <dd class="mt-2 text-sm text-neutral-100">{{ project.role }}</dd>
+        </div>
+        <div>
+          <dt class="eyebrow text-neutral-500">{{ t('projects.period') }}</dt>
+          <dd class="mt-2 text-sm text-neutral-100">{{ period }}</dd>
+        </div>
+        <div v-if="project.stack?.length" class="sm:col-span-2 lg:col-span-1">
+          <dt class="eyebrow text-neutral-500">{{ t('projects.stack') }}</dt>
+          <dd class="mt-2 font-mono text-sm text-neutral-100">{{ project.stack.join(' · ') }}</dd>
+        </div>
+        <div v-if="project.link">
+          <dt class="sr-only">{{ t('projects.viewProject') }}</dt>
+          <dd class="lg:text-right">
+            <UButton
+              :to="project.link"
+              target="_blank"
+              color="neutral"
+              variant="outline"
+              trailing-icon="i-lucide-external-link"
+            >
+              {{ t('projects.viewProject') }}
+            </UButton>
+          </dd>
+        </div>
+      </dl>
 
       <NuxtImg
         v-if="project.image"
         :src="project.image"
         :alt="project.title"
-        class="mb-8 aspect-video w-full rounded-lg object-cover"
+        width="1152"
+        height="648"
+        class="mt-10 aspect-video w-full border border-neutral-800 object-cover"
       />
 
-      <div class="prose prose-invert max-w-none">
-        <ContentRenderer :value="project" />
-      </div>
-
-      <div v-if="project.link" class="mt-8">
-        <UButton
-          :to="project.link"
-          target="_blank"
-          color="primary"
-          trailing-icon="i-lucide-external-link"
-        >
-          {{ t('projects.viewProject') }}
-        </UButton>
-      </div>
+      <ArticleBody v-if="caseStudy" :value="project" class="mt-14" />
     </UContainer>
   </article>
 </template>

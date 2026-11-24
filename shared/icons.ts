@@ -1,105 +1,8 @@
 /**
- * Icons referenced dynamically (e.g. skill logos from content) must be listed here for the client bundle.
- * Skill icons use the Iconify `logos` collection — search slugs at https://icones.js.org/collection/logos
+ * Icons the client bundle must always ship. Anything referenced through a variable (an icon name
+ * that comes from config or content) has to be listed here, because the bundler scan only sees
+ * literal names in templates.
  */
-export const skillLogoIcons = [
-  // Languages
-  'logos:javascript',
-  'logos:typescript',
-  'logos:typescript-icon',
-  'logos:python',
-  'logos:go',
-  'logos:rust',
-  'logos:ruby',
-  'logos:java',
-  'logos:kotlin',
-  'logos:swift',
-  'logos:php',
-  'logos:dotnet',
-
-  // Frontend
-  'logos:html-5',
-  'logos:css',
-  'logos:css-3',
-  'logos:sass',
-  'logos:tailwindcss',
-  'logos:vue',
-  'logos:nuxt',
-  'logos:nuxt-icon',
-  'logos:react',
-  'logos:nextjs',
-  'logos:angular',
-  'logos:svelte',
-  'logos:astro',
-
-  // Backend & frameworks
-  'logos:nodejs',
-  'logos:nodejs-icon',
-  'logos:express',
-  'logos:nestjs',
-  'logos:fastify',
-  'logos:laravel',
-  'logos:symfony',
-  'logos:django',
-  'logos:flask',
-  'logos:gin',
-  'logos:rails',
-  'logos:spring',
-
-  // Data & APIs
-  'logos:postgresql',
-  'logos:mysql',
-  'logos:mongodb',
-  'logos:redis',
-  'logos:prisma',
-  'logos:supabase',
-  'logos:firebase',
-  'logos:graphql',
-
-  // Tooling & build
-  'logos:vitejs',
-  'logos:webpack',
-  'logos:eslint',
-  'logos:prettier',
-  'logos:jest',
-  'logos:vitest',
-  'logos:playwright',
-  'logos:cypress',
-  'logos:npm',
-  'logos:yarn',
-  'logos:pnpm',
-  'logos:bun',
-
-  // DevOps & cloud
-  'logos:docker',
-  'logos:kubernetes',
-  'logos:git',
-  'logos:github',
-  'logos:gitlab',
-  'logos:github-actions',
-  'logos:nginx',
-  'logos:vercel',
-  'logos:netlify',
-  'logos:cloudflare',
-  'logos:aws',
-  'logos:azure',
-  'logos:google-cloud',
-  'logos:terraform',
-  'logos:ansible',
-  'logos:jenkins',
-  'logos:ubuntu',
-  'logos:debian',
-
-  // Blockchain
-  'logos:solidity',
-  'logos:hardhat',
-  'logos:hardhat-icon',
-
-  // Design & CMS
-  'logos:figma',
-  'logos:wordpress',
-] as const
-
 export const appIcons = [
   'lucide:house',
   'lucide:user',
@@ -113,6 +16,7 @@ export const appIcons = [
   'lucide:share-2',
   'lucide:check',
   'lucide:menu',
+  'lucide:x',
   'lucide:languages',
   'lucide:github',
   'lucide:linkedin',
@@ -121,10 +25,15 @@ export const appIcons = [
   'lucide:pencil-line',
   'lucide:external-link',
   'lucide:arrow-left',
+  'lucide:arrow-right',
+  'lucide:arrow-up-right',
+  'lucide:chevron-down',
+  'lucide:hash',
+  'lucide:rss',
+  'lucide:flask-conical',
   'lucide:bitcoin',
   'lucide:hexagon',
   'lucide:coins',
   'lucide:wallet',
   'logos:metamask-icon',
-  ...skillLogoIcons,
 ] as const

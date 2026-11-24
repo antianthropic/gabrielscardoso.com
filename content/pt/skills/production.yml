@@ -1,0 +1,23 @@
+name: Experiência em produção
+
+description: Entregue e mantido em produção, em times de produto e de clientes.
+
+order: 2
+
+items:
+  - TypeScript
+  - Python
+  - PHP
+  - Laravel
+  - Vue / Nuxt
+  - React
+  - Node.js
+  - Redis
+  - Docker
+  - AWS
+  - Google Cloud
+  - Hyperledger Fabric
+  - Hyperledger Besu
+  - Geth
+
+translated: true

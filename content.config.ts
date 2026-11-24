@@ -7,6 +7,8 @@ import {
   documentSchema,
   educationSchema,
   experienceSchema,
+  labSchema,
+  notePageSchema,
   profileSchema,
   projectSchema,
   skillSchema,
@@ -107,6 +109,11 @@ export default defineContentConfig({
     ...defineDataCollections('skills', skillSchema),
     ...defineDataCollections('volunteering', volunteeringSchema),
     ...defineLocaleCollections('blog', 'page', blogSchema),
+    ...defineLocaleCollections('lab', 'page', labSchema),
+    // Single-page notes: one `index.md` per locale resolves to `/now` and `/uses`. Until that file
+    // exists the page 404s and its links stay hidden (see `useSiteSections`).
+    ...defineLocaleCollections('now', 'page', notePageSchema),
+    ...defineLocaleCollections('uses', 'page', notePageSchema),
     // A single `index.md` per locale, so the collection resolves to `/cv` and `/pt/cv`.
     ...defineLocaleCollections('cv', 'page', documentSchema),
     // Collection name must be a JS identifier; the public path stays kebab-case.

@@ -5,52 +5,109 @@
   "nav": {
     "home": "Início",
     "about": "Sobre",
-    "projects": "Projetos",
-    "blog": "Blog",
+    "work": "Trabalhos",
+    "writing": "Artigos",
+    "lab": "Lab",
+    "resume": "Currículo",
+    "now": "Agora",
+    "uses": "Ferramentas",
     "contact": "Contato",
-    "documents": "Documentos",
+    "rss": "RSS",
     "coverLetter": "Carta de apresentação",
     "cv": "Currículo",
-    "github": "Repositório GitHub",
-    "menu": "Menu de navegação"
+    "menu": "Menu de navegação",
+    "primary": "Navegação principal"
   },
   "home": {
-    "greeting": "Olá",
-    "iam": "Sou",
-    "role": "Engenheiro de Software",
-    "locationPrefix": "Atualmente sobrevivendo (ou tentando) no",
-    "cta": "Vamos conversar!",
-    "skillsTitle": "Habilidades e Interesses",
-    "featuredProjects": "Projetos em Destaque",
-    "viewAllProjects": "Ver todos os projetos",
-    "lastPublications": "Últimas publicações",
-    "viewAllPosts": "Ver todos os posts"
+    "basedIn": "Baseado no {location} · Trabalhando globalmente",
+    "exploreWork": "Conheça meu trabalho",
+    "resume": "Currículo",
+    "cta": "Entre em contato",
+    "stats": {
+      "label": "Em resumo",
+      "years": "Anos de experiência",
+      "projects": "Projetos",
+      "countries": "Países de atuação"
+    },
+    "expertise": {
+      "label": "Especialidades",
+      "title": "O que eu construo."
+    },
+    "selectedWork": {
+      "label": "Trabalhos selecionados",
+      "title": "Engenharia na prática.",
+      "viewAll": "Todos os trabalhos"
+    },
+    "writing": {
+      "label": "Artigos",
+      "title": "Notas do caos.",
+      "viewAll": "Todos os artigos"
+    }
   },
   "about": {
     "title": "Sobre",
     "biography": "Biografia",
-    "experience": "Experiência",
-    "education": "Educação",
+    "principles": "Como eu trabalho",
+    "expertise": "Especialidades",
+    "experience": "Trajetória",
+    "education": "Formação",
     "volunteering": "Voluntariado",
-    "present": "Atual"
+    "present": "Atual",
+    "details": "Detalhes",
+    "resumeCta": "Ler o currículo completo",
+    "downloadPdf": "Baixar PDF"
   },
   "projects": {
-    "title": "Projetos",
-    "subtitle": "Uma seleção de trabalhos que construí e aos quais contribuí.",
-    "total": "Total de projetos",
-    "active": "Projetos ativos",
+    "title": "Trabalhos",
+    "subtitle": "Estudos de caso selecionados, seguidos do arquivo completo do que construí e para o que contribuí.",
+    "selected": "Trabalhos selecionados",
+    "archive": "Arquivo",
+    "active": "Ativo",
+    "role": "Função",
+    "period": "Período",
+    "stack": "Stack",
     "viewProject": "Ver projeto",
-    "readMore": "Saiba mais"
+    "back": "Todos os trabalhos"
   },
   "blog": {
-    "title": "Blog",
+    "title": "Artigos",
     "subtitle": "Reflexões sobre software, tecnologia, a vida, a humanidade e outras coisas inúteis.",
-    "readMore": "Ler artigo",
-    "backToBlog": "Voltar ao blog"
+    "backToBlog": "Todos os artigos",
+    "all": "Todos",
+    "filter": "Filtrar por categoria",
+    "minRead": "{minutes} min de leitura",
+    "related": "Mais artigos",
+    "subscribe": "Assine via {rss} ou {atom}.",
+    "empty": "Ainda não há nada nesta seção.",
+    "categories": {
+      "engineering": "Engenharia",
+      "architecture": "Arquitetura",
+      "blockchain": "Blockchain",
+      "essays": "Ensaios",
+      "notes": "Notas"
+    }
+  },
+  "lab": {
+    "title": "Lab",
+    "subtitle": "Experimentos, protótipos e ideias inacabadas.",
+    "empty": "Os primeiros experimentos ainda estão na bancada. Volte em breve — ou leia os artigos enquanto isso.",
+    "repository": "Código",
+    "back": "Todos os experimentos",
+    "status": {
+      "exploring": "Explorando",
+      "prototype": "Protótipo",
+      "shelved": "Engavetado"
+    }
+  },
+  "note": {
+    "updated": "Atualizado em {date}"
+  },
+  "content": {
+    "toc": "Nesta página"
   },
   "contact": {
     "title": "Contato",
-    "subtitle": "Tens alguma pergunta ou quer trabalhar junto? Envia uma mensagem.",
+    "subtitle": "Tem alguma pergunta ou quer trabalhar junto? Envie uma mensagem.",
     "name": "Nome",
     "email": "E-mail",
     "subject": "Assunto",
@@ -63,15 +120,15 @@
     "send": "Enviar mensagem",
     "formTitle": "Formulário de contato",
     "sending": "Enviando...",
-    "success": "Mensagem enviada com sucesso! Responderei brevemente.",
-    "error": "Falha ao enviar mensagem. Tenta novamente mais tarde.",
-    "rateLimit": "Podes enviar uma mensagem por hora (o orçamento é limitado). Tenta novamente mais tarde."
+    "success": "Mensagem enviada com sucesso! Responderei em breve.",
+    "error": "Falha ao enviar a mensagem. Tente novamente mais tarde.",
+    "rateLimit": "Você pode enviar uma mensagem por hora (o orçamento é limitado). Tente novamente mais tarde."
   },
   "document": {
     "updated": "Atualizado em {date}",
     "downloadPdf": "PDF",
     "downloadMarkdown": "Markdown",
-    "shareLink": "Partilhar",
+    "shareLink": "Compartilhar",
     "linkCopied": "Link copiado para a área de transferência",
     "coverLetterHint": "Procurando a carta de apresentação?",
     "cvHint": "Procurando o currículo?"
@@ -79,36 +136,40 @@
   "support": {
     "button": "Paga-me um açaí",
     "title": "Capitalismo, versão tropical",
-    "intro1": "Sim, açaí — o ouro roxo do Pará que o gringo descobriu ontem e já vende como exótico. Preferi a \"paga-me um café\" porque ao menos ninguém finge que é uma cópia barata (talvez quem sabe menos brega).",
-    "intro2": "Sou brasileiro (infelizmente). Tradução: programo numa moeda que desvaloriza se respirares, num país onde político trata verba pública como mesada, numa economia mantida com fita isolante e negação coletiva. Não programo por brincadeira (as vezes sim) — é o que paga minhas contas.",
-    "intro3": "Se meu trabalho já te poupou tempo, bug ou sessão de terapia, manda cripto aí embaixo. Sem pressão — diferente de praticamente tudo na vida adulta.",
-    "bitcoinDesc": "O bom e velho BTC. Uma das últimas formas de mover valor sem pedir benção a banco — aquelas instituições lindas administradas por gente que venderia os próprios filhos por mais um zero na conta.",
-    "ethereumDesc": "Ethereum: abriu portas para mil apps \"revolucionários\" que revolucionaram sobretudo a velocidade com que perdes dinheiro. Ainda assim, melhor que ver o real apodrecer na poupança.",
+    "intro1": "Sim, açaí — o ouro roxo do Pará que o gringo descobriu ontem e já vende como exótico. Preferi a \"Paga-me um café\" porque ao menos ninguém finge que é uma cópia barata (talvez brega, quem sabe).",
+    "intro2": "Sou brasileiro (infelizmente). Tradução: programo numa moeda que desvaloriza se você respirar, num país onde político trata verba pública como mesada, numa economia mantida com fita isolante e negação coletiva. Não programo por brincadeira (às vezes sim) — é o que paga minhas contas.",
+    "intro3": "Se meu trabalho já te poupou tempo, um bug ou uma sessão de terapia, manda cripto aí embaixo. Sem pressão — diferente de praticamente tudo na vida adulta.",
+    "bitcoinDesc": "O bom e velho BTC. Uma das últimas formas de mover valor sem pedir a bênção de um banco — aquelas instituições lindas administradas por gente que venderia os próprios filhos por mais um zero na conta.",
+    "ethereumDesc": "Ethereum: abriu portas para mil apps \"revolucionários\" que revolucionaram sobretudo a velocidade com que você perde dinheiro. Ainda assim, melhor que ver o real apodrecer na poupança.",
     "copyAddress": "Copiar endereço",
     "copied": "Copiado!",
     "amount": "Valor",
     "connectWallet": "Conectar MetaMask",
-    "connecting": "A conectar...",
+    "connecting": "Conectando...",
     "send": "Enviar com MetaMask",
-    "sending": "À espera do MetaMask...",
-    "connectedAs": "Ligado como {account}",
+    "sending": "Aguardando o MetaMask...",
+    "connectedAs": "Conectado como {account}",
     "installMetaMask": "Instalar MetaMask",
-    "noWallet": "Nenhuma carteira Ethereum neste browser. Instala o MetaMask, ou copia o endereço e envia de onde guardas as moedas.",
-    "bitcoinHint": "Bitcoin continua a ser copiar e colar — MetaMask não fala BTC.",
-    "txSent": "Transação submetida. Açaí a caminho, capitalismo em processamento.",
+    "noWallet": "Nenhuma carteira Ethereum neste navegador. Instale o MetaMask, ou copie o endereço e envie de onde você guarda as moedas.",
+    "bitcoinHint": "Bitcoin continua sendo copiar e colar — o MetaMask não fala BTC.",
+    "txSent": "Transação enviada. Açaí a caminho, capitalismo em processamento.",
     "txRejected": "Transação cancelada.",
-    "invalidAmount": "Introduz um valor válido em ETH.",
-    "sendError": "O MetaMask não conseguiu enviar a transação. Tenta de novo, ou copia o endereço."
+    "invalidAmount": "Informe um valor válido em ETH.",
+    "sendError": "O MetaMask não conseguiu enviar a transação. Tente de novo, ou copie o endereço."
   },
   "footer": {
-    "copyright": "Todos os direitos reservados.",
-    "builtWith": "Feito com Nuxt"
+    "cta": "Vamos construir algo que valha a pena.",
+    "site": "Site",
+    "more": "Mais",
+    "elsewhere": "Em outros lugares",
+    "source": "Código no GitHub",
+    "copyright": "Todos os direitos reservados."
   },
   "error": {
     "notFound": "Página não encontrada",
-    "notFoundDesc": "A página que procuras não existe ou foi movida.",
+    "notFoundDesc": "A página que você procura não existe ou foi movida.",
     "serverError": "Algo deu errado",
-    "serverErrorDesc": "Estamos (eu, Gabriel Santos Cardoso) com dificuldades técnicas. Tente novamente mais tarde. Se o problema persistir, contate-me.",
+    "serverErrorDesc": "Estamos (eu, Gabriel Santos Cardoso) com dificuldades técnicas. Tente novamente mais tarde. Se o problema persistir, entre em contato.",
     "goHome": "Voltar ao início"
   },
   "locale": {

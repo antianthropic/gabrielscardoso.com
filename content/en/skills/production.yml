@@ -1,0 +1,21 @@
+name: Production experience
+
+description: Shipped and maintained in production, across product and client teams.
+
+order: 2
+
+items:
+  - TypeScript
+  - Python
+  - PHP
+  - Laravel
+  - Vue / Nuxt
+  - React
+  - Node.js
+  - Redis
+  - Docker
+  - AWS
+  - Google Cloud
+  - Hyperledger Fabric
+  - Hyperledger Besu
+  - Geth

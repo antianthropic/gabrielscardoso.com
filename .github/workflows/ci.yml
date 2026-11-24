@@ -34,7 +34,13 @@ jobs:
       # "_nuxtHooks" fixture has a hardcoded 60s setup timeout that a cold
       # build routinely exceeds on CI runners, failing every test.
       - run: npm run build
+      # The production rate limit (nuxt-security: 150 requests per IP every five minutes) is
+      # lifted for this server only: the whole e2e suite comes from one IP and would otherwise
+      # start receiving 429s halfway through. The override is runtime config, so the deployed
+      # build keeps its limit.
       - name: Start preview server
+        env:
+          NUXT_SECURITY_RATE_LIMITER_TOKENS_PER_INTERVAL: '100000'
         run: |
           node .output/server/index.mjs &
           echo $! > preview.pid

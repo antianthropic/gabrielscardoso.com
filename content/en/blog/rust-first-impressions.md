@@ -5,10 +5,7 @@ description: Or "how a language managed to make me admire a compiler whilst it r
 
 date: '2026-11-12'
 
-tags:
-  - rust
-  - cargo
-  - programming
+category: engineering
 ---
 
 I've been working in software development for a few years now. In that time, I've worked with different languages, paradigms, frameworks and ecosystems. Pascal, Python, JavaScript, TypeScript, PHP and, above all, Go and Solidity have all been part of my professional journey. Each of them, in its own way, has shaped how I think about and write software today.

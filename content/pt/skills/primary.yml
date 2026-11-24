@@ -1,0 +1,13 @@
+name: Especialização principal
+
+description: Onde vou mais fundo, e o que uso primeiro.
+
+order: 1
+
+items:
+  - Go
+  - Solidity
+  - Ethereum
+  - PostgreSQL
+
+translated: true

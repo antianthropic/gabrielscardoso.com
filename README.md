@@ -7,27 +7,34 @@ Modern personal portfolio built with Nuxt 4, replacing the legacy Laravel/Livewi
 - **Nuxt 4** with SSR on Vercel
 - **Nuxt Content v3** — Git-based CMS with per-locale collections
 - **Nuxt Studio** — visual admin panel at `/_studio`
-- **Nuxt UI v4** + Tailwind CSS 4 — dark-first design system
+- **Nuxt UI v4** + Tailwind CSS 4 — dark, editorial design system (Newsreader, Inter and IBM Plex
+  Mono, self-hosted at build time by `@nuxt/fonts`)
 - **@nuxtjs/i18n** — English (default) and Portuguese (`/pt`)
 - **Resend** — contact form email delivery
 - **Vitest + Playwright** — unit, component, runtime, and e2e tests
 
 ## Pages
 
-| Route               | Description                                              |
-| ------------------- | -------------------------------------------------------- |
-| `/`                 | Home — hero, skills, featured projects                   |
-| `/about`            | Biography, experience, education, volunteering timelines |
-| `/projects`         | Project grid with stats                                  |
-| `/projects/[slug]`  | Project detail page                                      |
-| `/blog`             | Blog listing                                             |
-| `/blog/[slug]`      | Blog post                                                |
-| `/contact`          | Contact form + social links                              |
-| `/cv`               | Curriculum vitae, rendered from Markdown                 |
-| `/cv.pdf`           | The same CV, typeset as a PDF on the server              |
-| `/cover-letter`     | Cover letter, rendered from Markdown                     |
-| `/cover-letter.pdf` | The same cover letter, typeset as a PDF on the server    |
-| `/_studio`          | Nuxt Studio admin (production, requires GitHub OAuth)    |
+| Route               | Description                                                            |
+| ------------------- | ---------------------------------------------------------------------- |
+| `/`                 | Home — statement, stats, disciplines, selected work, latest writing    |
+| `/about`            | Biography, principles, stack tiers, trajectory, education              |
+| `/projects`         | "Work": selected case studies, then the full archive                   |
+| `/projects/[slug]`  | Case study — summary, role, period, stack, body with table of contents |
+| `/blog`             | "Writing": posts with reading time, filterable by `?category=`         |
+| `/blog/[slug]`      | Post — table of contents, related posts, `BlogPosting` structured data |
+| `/lab`              | Experiments and prototypes; an honest empty state until the first one  |
+| `/lab/[slug]`       | Lab note                                                               |
+| `/now`, `/uses`     | Single Markdown pages; 404 (and hidden from navigation) until written  |
+| `/contact`          | Contact form + social links                                            |
+| `/cv`               | Curriculum vitae, rendered from Markdown                               |
+| `/cv.pdf`           | The same CV, typeset as a PDF on the server                            |
+| `/resume`           | 301 redirect to `/cv`                                                  |
+| `/cover-letter`     | Cover letter, rendered from Markdown                                   |
+| `/cover-letter.pdf` | The same cover letter, typeset as a PDF on the server                  |
+| `/feed.xml`         | RSS 2.0 feed of the blog (advertised in every page's `<head>`)         |
+| `/atom.xml`         | Atom 1.0 feed of the blog                                              |
+| `/_studio`          | Nuxt Studio admin (production, requires GitHub OAuth)                  |
 
 All routes are available in Portuguese under `/pt/*`.
 
@@ -39,8 +46,10 @@ The project is white-label: no personal data is hardcoded in components. To rebr
 
 | Field                           | What it controls                                                  |
 | ------------------------------- | ----------------------------------------------------------------- |
-| `name`, `shortName`, `nickname` | Footer/SEO name, header brand, highlighted word in the hero       |
-| `description`, `url`            | Default SEO metadata and canonical URL                            |
+| `name`, `shortName`, `nickname` | Footer/SEO name, header brand, informal name                      |
+| `tagline`, `motto`              | Eyebrow above the hero statement, closing line of the footer      |
+| `jobTitle`, `knowsAbout`        | schema.org `Person` structured data                               |
+| `description`, `url`            | Default SEO metadata, feed description and canonical URL          |
 | `avatar.gravatarHash`           | Hero and about-page avatar                                        |
 | `repository`                    | Header source link and Nuxt Studio commit target                  |
 | `socials[]`                     | Footer icons, and contact page buttons when `featured: true`      |
@@ -50,7 +59,7 @@ The project is white-label: no personal data is hardcoded in components. To rebr
 Each `documents[]` entry points either at a page of this site (`to: '/cv'`) or at an external file
 (`href: 'https://…'`, opened in a new tab with an external-link icon).
 
-**2. `content/{en,pt}/`** — localised copy: `profile.yml` (headline, location, biography) plus your `projects/`, `blog/`, `skills/`, `experiences/`, `education/` and `volunteering/` entries.
+**2. `content/{en,pt}/`** — localised copy: `profile.yml` (statement, headline, location, biography, disciplines, principles) plus your `projects/`, `blog/`, `lab/`, `skills/`, `experiences/`, `education/` and `volunteering/` entries, and the optional `now/index.md` and `uses/index.md`.
 
 **3. `i18n/locales/{en,pt}.json`** — interface strings, including `site.role` (job title in the footer) and the whole `support.*` block used by the donation modal.
 
@@ -85,7 +94,14 @@ See [`.env.example`](.env.example) for all required variables:
 
 Content lives in `content/{en,pt}/` as Markdown and YAML files. Collections are defined in [`content.config.ts`](content.config.ts) with Zod schemas.
 
-`profile.yml` holds only localised copy — headline, location and biography. Names, links, avatar and donation addresses come from `shared/site.config.ts` so they are never duplicated across locales.
+`profile.yml` holds only localised copy — the hero `statement`, the `headline` under it, `location`, `biography`, the three `disciplines` shown under "What I build" and the `principles` on the about page. Names, links, avatar and donation addresses come from `shared/site.config.ts` so they are never duplicated across locales.
+
+A few conventions worth knowing:
+
+- **Skills are tiers, not categories.** Each file in `skills/` is one tier (primary expertise, production experience, currently exploring) with an `order` and plain-text `items`. Keep the primary tier short.
+- **Projects are case studies.** `summary`, `role` and `stack` feed the cards; the Markdown body is the case study, and each `##` heading becomes a table-of-contents entry. `featured: true` plus `order` puts a project under "Selected work" — keep it to about five.
+- **Posts have a `category`** (`engineering`, `architecture`, `blockchain`, `essays`, `notes`) that drives the filter and the related posts. Reading time is computed from the body.
+- **Optional sections hide themselves.** The lab link appears once `lab/` has an entry; `/now` and `/uses` appear once their `index.md` exists. Page files are always discovered by the sitemap, so remove a section's paths from `sitemap.exclude` in `nuxt.config.ts` when you publish it.
 
 Each entry should exist under both `content/en/` and `content/pt/` using the **same filename**; when a Portuguese file is missing, the English one is served as a fallback. For page collections the filename becomes the URL, so `content/en/blog/hello.md` is served at `/blog/hello`.
 
@@ -93,14 +109,16 @@ Each entry should exist under both `content/en/` and `content/pt/` using the **s
 
 Every folder ships an annotated `_example` file documenting each field, its format and the accepted enum values:
 
-| Collection      | Template       | Notes                             |
-| --------------- | -------------- | --------------------------------- |
-| `blog/`         | `_example.md`  | Front matter + Markdown body      |
-| `projects/`     | `_example.md`  | Front matter + Markdown body      |
-| `experiences/`  | `_example.yml` | `employmentType` is an enum       |
-| `education/`    | `_example.yml` |                                   |
-| `skills/`       | `_example.yml` | `icons` are Iconify `logos` slugs |
-| `volunteering/` | `_example.yml` | `cause` is an enum                |
+| Collection      | Template       | Notes                            |
+| --------------- | -------------- | -------------------------------- |
+| `blog/`         | `_example.md`  | `category` is an enum            |
+| `projects/`     | `_example.md`  | Case study structure in the body |
+| `lab/`          | `_example.md`  | `status` is an enum              |
+| `now/`, `uses/` | `_example.md`  | Copy to `index.md` to publish    |
+| `experiences/`  | `_example.yml` | `employmentType` is an enum      |
+| `education/`    | `_example.yml` |                                  |
+| `skills/`       | `_example.yml` | One tier per file, plain text    |
+| `volunteering/` | `_example.yml` | `cause` is an enum               |
 
 Copy a template, rename it and fill it in. Files prefixed with `_` are excluded from indexing in [`content.config.ts`](content.config.ts), so the templates never appear on the site.
 
@@ -155,6 +173,17 @@ npm run test:nuxt        # Component tests (browser)
 npm run test -- --project runtime  # Server/API runtime tests
 npm run test:e2e         # Playwright e2e + accessibility
 npm run test:coverage    # All tests with coverage
+```
+
+The e2e suite also asserts that every internal link on the main pages resolves, checking it against the
+sitemap rather than crawling page by page. Production keeps nuxt-security's rate limit (150 requests per
+IP every five minutes); CI lifts it for its preview server only, with
+`NUXT_SECURITY_RATE_LIMITER_TOKENS_PER_INTERVAL`. Do the same when pointing the suite at a local build:
+
+```bash
+npm run build
+NUXT_SECURITY_RATE_LIMITER_TOKENS_PER_INTERVAL=100000 PORT=3100 node .output/server/index.mjs &
+NUXT_E2E_HOST=http://localhost:3100 npm run test:e2e
 ```
 
 ## Deployment

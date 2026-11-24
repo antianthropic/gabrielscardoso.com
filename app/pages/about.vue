@@ -1,8 +1,16 @@
 <script setup lang="ts">
 import { siteConfig } from '#shared/site.config'
-import { employmentTypeLabels, causeTypeLabels, gravatarUrl, sortByRecency } from '#shared/utils'
+import {
+  causeTypeLabels,
+  documentPdfPath,
+  employmentTypeLabels,
+  gravatarUrl,
+  sortByRecency,
+} from '#shared/utils'
+import type { SupportedLocale } from '#shared/utils'
 
 const profile = await useProfile()
+const tiers = (await useContentItems<SkillTier>('skills')) ?? []
 const experiences =
   (await useContentItems<{
     title: string
@@ -34,7 +42,14 @@ const volunteering =
     endDate?: string
   }>('volunteering')) ?? []
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const localePath = useLocalePath()
+
+const sortedTiers = computed(() =>
+  [...tiers].sort(
+    (a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER),
+  ),
+)
 
 const experienceItems = computed(() =>
   sortByRecency(experiences).map((item, index) => ({
@@ -51,7 +66,7 @@ const experienceItems = computed(() =>
 const educationItems = computed(() =>
   sortByRecency(education).map((item, index) => ({
     id: `edu-${index}`,
-    title: `${item.degree} in ${item.course}`,
+    title: `${item.degree} — ${item.course}`,
     subtitle: item.school,
     description: item.description,
     startDate: item.startDate,
@@ -71,55 +86,127 @@ const volunteeringItems = computed(() =>
   })),
 )
 
+const cvPdf = computed(() => documentPdfPath('cv', locale.value as SupportedLocale))
+
 useSeoMeta({
   title: t('about.title'),
-  description: profile?.headline,
+  description: profile?.statement || profile?.headline,
 })
 </script>
 
 <template>
-  <div class="py-12">
+  <div class="py-16 md:py-20">
     <UContainer>
-      <div v-if="profile" class="mb-16 flex flex-col items-center gap-8 md:flex-row md:items-start">
-        <UAvatar
-          :src="gravatarUrl(siteConfig.avatar.gravatarHash, 200)"
+      <header v-if="profile" class="grid gap-8 md:grid-cols-[auto_1fr] md:items-center md:gap-10">
+        <img
+          :src="gravatarUrl(siteConfig.avatar.gravatarHash, 240)"
           :alt="siteConfig.name"
-          size="3xl"
-          class="shrink-0 ring-2 ring-crimson/60"
+          width="120"
+          height="120"
+          class="size-24 rounded-full object-cover ring-1 ring-neutral-700 md:size-30"
         />
-        <div class="flex-1 text-center md:text-left">
-          <h1 class="text-4xl font-bold text-neutral-100">{{ siteConfig.name }}</h1>
-          <p class="mt-2 text-lg text-primary">{{ profile.headline }}</p>
-          <p class="mt-1 text-neutral-500">{{ profile.location }}</p>
+        <div>
+          <p class="eyebrow">{{ t('about.title') }}</p>
+          <h1
+            class="mt-3 font-serif text-4xl font-medium tracking-tight text-neutral-100 md:text-5xl"
+          >
+            {{ siteConfig.name }}
+          </h1>
+          <p class="mt-3 max-w-2xl text-lg text-neutral-300">
+            {{ profile.statement || t('site.role') }}
+          </p>
+          <p class="meta mt-3">{{ t('home.basedIn', { location: profile.location }) }}</p>
         </div>
+      </header>
+
+      <div class="mt-16 grid gap-16 lg:grid-cols-[1fr_20rem]">
+        <section v-if="profile?.biography" aria-labelledby="biography-heading">
+          <h2 id="biography-heading" class="sr-only">{{ t('about.biography') }}</h2>
+          <!-- MDC wraps the paragraphs in its own element, so spacing targets every paragraph. -->
+          <div
+            class="max-w-180 font-serif text-xl leading-relaxed text-neutral-200 [&_p]:mt-0 [&_p]:mb-6"
+          >
+            <MDC :value="profile.biography" tag="div" />
+            <p class="text-neutral-400 italic">{{ profile.headline }}</p>
+          </div>
+        </section>
+
+        <aside
+          class="flex flex-col gap-3 self-start border-t border-neutral-800 pt-6 lg:sticky lg:top-24"
+        >
+          <p class="eyebrow text-neutral-400">{{ t('nav.resume') }}</p>
+          <UButton
+            :to="localePath('/cv')"
+            color="primary"
+            trailing-icon="i-lucide-arrow-right"
+            block
+          >
+            {{ t('about.resumeCta') }}
+          </UButton>
+          <UButton
+            :to="cvPdf"
+            external
+            color="neutral"
+            variant="outline"
+            icon="i-lucide-file-down"
+            block
+          >
+            {{ t('about.downloadPdf') }}
+          </UButton>
+        </aside>
       </div>
 
-      <section v-if="profile?.biography" class="mb-16">
-        <h2 class="mb-6 text-2xl font-bold text-neutral-100">{{ t('about.biography') }}</h2>
-        <UCard class="glass">
-          <div class="prose prose-invert max-w-none">
-            <MDC :value="profile.biography" tag="div" />
-          </div>
-        </UCard>
+      <section
+        v-if="profile?.principles?.length"
+        class="mt-20"
+        aria-labelledby="principles-heading"
+      >
+        <h2
+          id="principles-heading"
+          class="mb-8 border-t border-neutral-800 pt-6 font-serif text-3xl font-medium text-neutral-100"
+        >
+          {{ t('about.principles') }}
+        </h2>
+        <ol class="grid gap-x-12 gap-y-10 md:grid-cols-2">
+          <li v-for="(principle, index) in profile.principles" :key="principle.title">
+            <p class="meta text-neutral-500">{{ String(index + 1).padStart(2, '0') }}</p>
+            <h3 class="mt-2 font-serif text-xl font-medium text-neutral-100">
+              {{ principle.title }}
+            </h3>
+            <p class="mt-2 leading-7 text-neutral-300">{{ principle.body }}</p>
+          </li>
+        </ol>
       </section>
 
-      <TimelineSection
-        v-if="experienceItems.length"
-        :title="t('about.experience')"
-        :items="experienceItems"
-      />
+      <section v-if="sortedTiers.length" class="mt-20" aria-labelledby="expertise-heading">
+        <h2
+          id="expertise-heading"
+          class="mb-8 border-t border-neutral-800 pt-6 font-serif text-3xl font-medium text-neutral-100"
+        >
+          {{ t('about.expertise') }}
+        </h2>
+        <StackTiers :tiers="sortedTiers" />
+      </section>
 
-      <TimelineSection
-        v-if="educationItems.length"
-        :title="t('about.education')"
-        :items="educationItems"
-      />
+      <div class="mt-10">
+        <TimelineSection
+          v-if="experienceItems.length"
+          :title="t('about.experience')"
+          :items="experienceItems"
+        />
 
-      <TimelineSection
-        v-if="volunteeringItems.length"
-        :title="t('about.volunteering')"
-        :items="volunteeringItems"
-      />
+        <TimelineSection
+          v-if="educationItems.length"
+          :title="t('about.education')"
+          :items="educationItems"
+        />
+
+        <TimelineSection
+          v-if="volunteeringItems.length"
+          :title="t('about.volunteering')"
+          :items="volunteeringItems"
+        />
+      </div>
     </UContainer>
   </div>
 </template>

@@ -1,34 +1,33 @@
 <script setup lang="ts">
-import { repositoryUrl, siteConfig } from '#shared/site.config'
+import { siteConfig } from '#shared/site.config'
 
 const { t, locale, locales } = useI18n()
 const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()
+const route = useRoute()
+const sections = useSiteSections()
 
-const navItems = computed(() => [
-  { label: t('nav.home'), to: localePath('/'), icon: 'i-lucide-house' },
-  { label: t('nav.about'), to: localePath('/about'), icon: 'i-lucide-user' },
-  { label: t('nav.projects'), to: localePath('/projects'), icon: 'i-lucide-folder-kanban' },
-  { label: t('nav.blog'), to: localePath('/blog'), icon: 'i-lucide-newspaper' },
-  { label: t('nav.contact'), to: localePath('/contact'), icon: 'i-lucide-mail' },
-])
+/** The primary navigation. Everything else (now, uses, contact, feeds) lives in the footer. */
+const navItems = computed(() =>
+  [
+    { label: t('nav.about'), to: localePath('/about'), icon: 'i-lucide-user' },
+    { label: t('nav.work'), to: localePath('/projects'), icon: 'i-lucide-folder-kanban' },
+    { label: t('nav.writing'), to: localePath('/blog'), icon: 'i-lucide-newspaper' },
+    sections.value.lab
+      ? { label: t('nav.lab'), to: localePath('/lab'), icon: 'i-lucide-flask-conical' }
+      : null,
+    { label: t('nav.resume'), to: localePath('/cv'), icon: 'i-lucide-id-card' },
+  ].filter((item) => item !== null),
+)
 
-/** Documents get their own group, highlighted in the primary colour: they are what recruiters open. */
-const documentItems = computed(() => [
-  { label: t('nav.documents'), type: 'label' as const },
-  ...siteConfig.documents.map((document) => ({
-    label: t(document.labelKey),
-    icon: document.icon,
-    color: 'primary' as const,
-    ...(document.to
-      ? { to: localePath(document.to) }
-      : { href: document.href, target: '_blank' as const }),
-  })),
-])
+/** A section stays highlighted on its detail pages: `/blog/rust` keeps "Writing" active. */
+function isCurrent(to: string) {
+  return route.path === to || route.path.startsWith(`${to}/`)
+}
 
 const menuItems = computed(() => [
   navItems.value.map((item) => ({ label: item.label, icon: item.icon, to: item.to })),
-  documentItems.value,
+  [{ label: t('nav.contact'), icon: 'i-lucide-mail', to: localePath('/contact') }],
 ])
 
 const availableLocales = computed(() =>
@@ -48,44 +47,48 @@ const localeItems = computed(() => [
 
 <template>
   <header
-    class="fixed inset-x-0 top-0 z-50 border-b border-neutral-800/80 bg-neutral-950/80 backdrop-blur-md print:hidden"
+    class="fixed inset-x-0 top-0 z-50 border-b border-neutral-800/80 bg-obsidian/85 backdrop-blur-md print:hidden"
   >
-    <UContainer class="flex h-16 items-center justify-between">
-      <div class="flex items-center gap-1">
-        <UDropdownMenu :items="menuItems">
-          <UButton icon="i-lucide-menu" color="neutral" variant="ghost" square>
-            <span class="sr-only">{{ t('nav.menu') }}</span>
-          </UButton>
-        </UDropdownMenu>
-
-        <SupportButton />
-      </div>
-
+    <UContainer class="flex h-16 items-center justify-between gap-6">
       <!-- The name is the site's crest, the one place bronze belongs outside the monogram. -->
       <NuxtLink
         :to="localePath('/')"
-        class="font-semibold tracking-wide text-bronze transition-colors hover:text-ivory"
+        class="font-serif text-lg font-medium tracking-wide text-bronze transition-colors duration-200 hover:text-ivory"
       >
         {{ siteConfig.shortName }}
       </NuxtLink>
 
-      <div class="flex items-center gap-1">
+      <div class="flex items-center gap-1 sm:gap-4">
+        <nav :aria-label="t('nav.primary')" class="hidden md:block">
+          <ul class="flex items-center gap-6">
+            <li v-for="item in navItems" :key="item.to">
+              <NuxtLink
+                :to="item.to"
+                :aria-current="isCurrent(item.to) ? 'page' : undefined"
+                class="text-sm transition-colors duration-200 hover:text-neutral-100"
+                :class="
+                  isCurrent(item.to)
+                    ? 'text-neutral-100 underline decoration-crimson-500 decoration-2 underline-offset-8'
+                    : 'text-neutral-400'
+                "
+              >
+                {{ item.label }}
+              </NuxtLink>
+            </li>
+          </ul>
+        </nav>
+
         <UDropdownMenu :items="localeItems">
           <UButton icon="i-lucide-languages" color="neutral" variant="ghost" square>
             <span class="sr-only">{{ t('locale.switch') }}</span>
           </UButton>
         </UDropdownMenu>
 
-        <UButton
-          icon="i-lucide-github"
-          color="neutral"
-          variant="ghost"
-          square
-          :to="repositoryUrl"
-          target="_blank"
-        >
-          <span class="sr-only">{{ t('nav.github') }}</span>
-        </UButton>
+        <UDropdownMenu :items="menuItems" class="md:hidden">
+          <UButton icon="i-lucide-menu" color="neutral" variant="ghost" square class="md:hidden">
+            <span class="sr-only">{{ t('nav.menu') }}</span>
+          </UButton>
+        </UDropdownMenu>
       </div>
     </UContainer>
   </header>
