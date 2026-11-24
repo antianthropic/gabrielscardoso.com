@@ -29,8 +29,6 @@ const moreLinks = computed<FooterLink[]>(() =>
     { label: t('nav.rss'), to: feedPath('rss', locale.value, DEFAULT_LOCALE), external: true },
   ].filter((link) => link !== null),
 )
-
-const currentYear = new Date().getFullYear()
 </script>
 
 <template>
