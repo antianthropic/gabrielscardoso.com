@@ -24,7 +24,7 @@ export type BlogPost = z.infer<typeof blogSchema> & PageFields
 export type ProjectPage = z.infer<typeof projectSchema> & PageFields
 export type LabEntry = z.infer<typeof labSchema> & PageFields
 export type NotePage = z.infer<typeof notePageSchema> & PageFields
-export type DocumentPage = z.infer<typeof documentSchema> & { path: string }
+export type DocumentPage = z.infer<typeof documentSchema> & PageFields
 export type SkillTier = z.infer<typeof skillSchema>
 export type Profile = z.infer<typeof profileSchema>
 

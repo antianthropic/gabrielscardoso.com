@@ -135,7 +135,12 @@ Both documents are Markdown like everything else:
 
 The front matter (`title`, `description`, `updatedAt`) exists only to render the page — the body _is_
 the document, so editing that file is editing the document, including through Nuxt Studio. Both pages
-share [`SiteDocumentView`](app/components/SiteDocumentView.vue) and the same three actions:
+share [`SiteDocumentView`](app/components/SiteDocumentView.vue) and the same three actions. The page is
+not the Markdown rendered as prose: [`shared/document-model.ts`](shared/document-model.ts) reads the
+same blocks the PDF uses (name, headline, contact line, sections, entries) and the components set them
+in the site's editorial style — a numbered two-column CV, a serif letter. Keep the structure the
+parsers expect (`#` name, bold headline, contact and link lines, `##` sections, `###` entries with an
+italic date, `**Stack:**` details) and both the page and the PDF follow along:
 
 | Action            | How it works                                                                          |
 | ----------------- | ------------------------------------------------------------------------------------- |
